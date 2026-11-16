@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}body{margin:0}</style>
+</head>
+<body>
+<title>Steven Pham</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Steven Pham, electrical engineering student at the University at Buffalo. Audio hardware, embedded systems, and production engineering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&display=swap">
+<style>
+/* Look: dark "pitch deck" theme. Near-black background with soft blue/teal glows, white grotesque type,
+   outlined pill labels and outlined circles. Every color lives in :root below. */
+:root{
+  --bg:#020305;                     /* page background (near black) */
+  --paper:#0A0E15;                  /* solid surfaces: diagram boxes, photo stages */
+  --panel:rgba(255,255,255,.035);   /* glassy card / panel fill */
+  --paper-2:rgba(255,255,255,.06);  /* table header, recessed fills */
+  --ink:#FFFFFF;                    /* main text */
+  --ink-2:rgba(255,255,255,.66);    /* secondary text */
+  --rule:rgba(255,255,255,.14);     /* hairlines and panel borders */
+  --line:rgba(255,255,255,.85);     /* outline strokes: pills, circles */
+  --accent:#6CC6FF;                 /* the one accent: light sky blue */
+  --accent-soft:rgba(108,198,255,.13);
+  --mask:#5EEAD4;                   /* status dot */
+  /* background glows */
+  --glow-1:rgba(21,124,196,.85);
+  --glow-2:rgba(16,150,190,.55);
+  --glow-3:rgba(12,140,168,.6);
+  --glow-4:rgba(12,34,140,.85);
+  --glow-5:rgba(18,58,170,.7);
+  --display:"Inter Tight","Inter",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --max:1160px;
+  --r:20px;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased;position:relative;isolation:isolate}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+/* the blurred blue/teal glow behind everything */
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(38% 55% at 98% 16%,var(--glow-1),transparent 70%),
+  radial-gradient(28% 40% at 100% 55%,var(--glow-2),transparent 70%),
+  radial-gradient(34% 44% at 0% 82%,var(--glow-3),transparent 70%),
+  radial-gradient(58% 40% at 50% 104%,var(--glow-4),transparent 72%),
+  radial-gradient(40% 42% at 82% 88%,var(--glow-5),transparent 70%)}
+::selection{background:var(--accent);color:var(--bg)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--body);font-size:.8rem;font-weight:500;letter-spacing:.01em}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.04;font-weight:700;letter-spacing:-.03em}
+p{margin:0}
+
+/* ── header ── */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--body);font-weight:500;font-size:1rem;padding:7px 20px 7px 10px;border:1.5px solid var(--line);border-radius:999px;transition:background .2s}
+.brand:hover{background:rgba(255,255,255,.07)}
+.brand svg{flex:none}
+.nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.nav button,.nav a{font:500 .9rem/1 var(--body);background:none;border:1.5px solid transparent;color:var(--ink-2);padding:10px 14px;cursor:pointer;text-decoration:none;border-radius:999px;transition:background .2s,color .2s}
+.nav button:hover,.nav a:hover{color:var(--ink);background:rgba(255,255,255,.07)}
+.nav .cta{color:var(--ink);border-color:var(--line);padding-inline:18px}
+.nav .cta:hover{background:var(--ink);color:var(--bg)}
+@media (max-width:640px){.nav .hide-s{display:none}.brand{padding:6px 14px 6px 8px;font-size:.92rem}.nav button,.nav a{padding:9px 11px}}
+
+/* ── panels (formerly drawing sheets) ── */
+.sheet{border:1px solid var(--rule);background:var(--panel);border-radius:var(--r);overflow:hidden;margin-block:32px 0;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.ruler{display:none}
+
+/* ── hero ── */
+.hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.hero-main{padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;justify-content:center;gap:24px;min-width:0}
+.hero-main > .mono{color:var(--ink-2)}
+.hero h1{font-size:clamp(2.6rem,6.4vw,5rem);letter-spacing:-.04em;line-height:1}
+.hero h1 .trace{display:block;background:linear-gradient(90deg,#CDEBFF,#5AA8FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:clamp(1.05rem,1.6vw,1.2rem);max-width:40ch;color:var(--ink-2)}
+.lede em{font-style:normal;color:var(--ink);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{font:500 .95rem/1 var(--body);display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);text-decoration:none;cursor:pointer;border-radius:999px;transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{background:rgba(255,255,255,.08);border-color:var(--ink);color:var(--ink)}
+.hero-side{border-left:1px solid var(--rule);display:flex;flex-direction:column;min-width:0}
+/* profile photo: small circle with an outlined ring */
+.photo{display:flex;flex-direction:column;align-items:center;gap:16px;padding:36px 20px 26px;border-bottom:1px solid var(--rule)}
+.photo img{width:clamp(130px,14vw,180px);height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 40%;border-radius:50%;
+  box-shadow:0 0 0 1.5px var(--line),0 0 0 9px rgba(255,255,255,.04),0 18px 60px -8px rgba(40,130,230,.6)}
+.photo .tag{border:1.5px solid var(--rule);border-radius:999px;padding:5px 14px;color:var(--ink-2)}
+.facts{display:grid;grid-template-columns:auto 1fr;font-size:.95rem;margin:0}
+.facts dt,.facts dd{margin:0;padding:12px 18px;border-bottom:1px solid var(--rule)}
+.facts dt{font-size:.8rem;font-weight:500;color:var(--ink-2);padding-top:14px}
+.facts div{display:contents}
+.facts .last dt,.facts .last dd{border-bottom:0}
+.status-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mask);margin-right:8px;box-shadow:0 0 0 3px color-mix(in srgb,var(--mask) 25%,transparent)}
+@media (max-width:820px){.hero{grid-template-columns:1fr}.hero-side{border-left:0;border-top:1px solid var(--rule)}}
+
+/* title block: key facts strip under each panel */
+.titleblock{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;border-top:1px solid var(--rule)}
+.titleblock div{padding:12px 18px;border-left:1px solid var(--rule);min-width:0}
+.titleblock div:first-child{border-left:0}
+.titleblock small{display:block;font-size:.72rem;font-weight:500;color:var(--ink-2)}
+.titleblock b{font-weight:600;font-size:.9rem;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.titleblock{grid-template-columns:1fr 1fr}.titleblock div{border-top:1px solid var(--rule)}.titleblock div:nth-child(odd){border-left:0}.titleblock div:first-child{grid-column:1/-1;border-top:0}}
+
+/* ── sections ── */
+section.block{padding-block:96px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:32px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(2.1rem,4.6vw,3.4rem);letter-spacing:-.04em}
+.sec-head .mono{color:var(--ink-2);border:1.5px solid var(--rule);border-radius:999px;padding:6px 14px}
+
+/* project cards */
+.projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media (max-width:900px){.projects{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.projects{grid-template-columns:1fr}}
+.pcard{display:flex;flex-direction:column;border:1px solid var(--rule);background:var(--panel);border-radius:var(--r);overflow:hidden;text-decoration:none;color:inherit;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.pcard:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.4);box-shadow:0 24px 60px -20px rgba(40,130,230,.65)}
+.pcard .thumb{aspect-ratio:4/3;overflow:hidden;background:var(--paper);position:relative}
+.pcard .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.pcard:hover .thumb img{transform:scale(1.04)}
+.pcard .thumb svg{width:100%;height:100%}
+.pcard .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:16px 18px 0;color:var(--ink-2)}
+.pcard .body{padding:10px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pcard h3{font-size:1.45rem;letter-spacing:-.025em;line-height:1.12}
+.pcard p{color:var(--ink-2);font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.chip{font-size:.75rem;font-weight:500;border:1px solid var(--rule);padding:4px 11px;color:var(--ink-2);border-radius:999px}
+.state{font-size:.72rem;font-weight:600;padding:4px 11px;border-radius:999px}
+.state.done{background:var(--ink);color:var(--bg)}
+.state.wip{border:1px solid var(--accent);color:var(--accent)}
+
+/* experience */
+.xp{display:grid;gap:0;border-top:1px solid var(--rule)}
+.xp-row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;padding-block:32px;border-bottom:1px solid var(--rule)}
+.xp-when{display:flex;flex-direction:column;gap:6px}
+.xp-when .mono{color:var(--ink-2)}
+.xp-when b{font-weight:600;font-size:.95rem}
+.xp-body{display:flex;flex-direction:column;gap:12px;min-width:0}
+.xp-body h3{font-size:1.75rem;letter-spacing:-.03em}
+.xp-body .org{color:var(--accent);font-size:.92rem;font-weight:500}
+.xp-body ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;max-width:70ch}
+.xp-body li{padding-left:24px;position:relative;color:var(--ink-2)}
+.xp-body li::before,.prose li::before{content:"";position:absolute;left:0;top:.58em;width:8px;height:8px;border:1.5px solid var(--accent);border-radius:50%}
+@media (max-width:700px){.xp-row{grid-template-columns:1fr;gap:12px}}
+
+/* stats strip */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--rule);border-radius:var(--r);overflow:hidden;background:var(--panel)}
+.stat{padding:24px 20px;border-left:1px solid var(--rule);display:flex;flex-direction:column;gap:6px}
+.stat:first-child{border-left:0}
+.stat b{font-family:var(--display);font-weight:700;letter-spacing:-.04em;font-size:clamp(2.1rem,4vw,3rem);line-height:1;font-variant-numeric:tabular-nums}
+.stat span{color:var(--ink-2);font-size:.88rem}
+@media (max-width:700px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--rule)}}
+
+/* skills table */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--rule);border-radius:var(--r);background:var(--panel)}
+table.bom{width:100%;border-collapse:collapse;min-width:560px;font-size:.95rem}
+.bom th,.bom td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--rule);vertical-align:top}
+.bom th{font-weight:500;font-size:.78rem;color:var(--ink-2);background:var(--paper-2)}
+.bom tr:last-child td{border-bottom:0}
+.bom td:first-child{font-size:.85rem;font-weight:500;color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums}
+.bom td:nth-child(2){font-weight:600;white-space:nowrap}
+.bom td:nth-child(3){color:var(--ink-2)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border:1px solid var(--rule);border-radius:var(--r);overflow:hidden;background:var(--panel);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);margin-bottom:64px}
+.contact .l{padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;gap:18px}
+.contact h2{font-size:clamp(2.3rem,5.4vw,3.8rem);letter-spacing:-.04em}
+.contact .r{border-left:1px solid var(--rule);display:flex;flex-direction:column}
+.lnk{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 22px;border-bottom:1px solid var(--rule);text-decoration:none;min-width:0;flex:1;transition:background .2s}
+.lnk:last-child{border-bottom:0}
+.lnk:hover{background:rgba(255,255,255,.05)}
+.lnk .k{color:var(--ink-2)}
+.lnk .v{font-size:.92rem;overflow-wrap:anywhere;text-align:right}
+.lnk button{font:500 .8rem/1 var(--body);background:none;border:1.5px solid var(--rule);color:var(--ink);padding:7px 13px;cursor:pointer;border-radius:999px}
+.lnk button:hover{border-color:var(--ink)}
+@media (max-width:760px){.contact{grid-template-columns:1fr}.contact .r{border-left:0;border-top:1px solid var(--rule)}}
+footer{border-top:1px solid var(--rule);padding-block:22px 34px;color:var(--ink-2)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* ── project pages ── */
+.back{display:inline-flex;align-items:center;gap:8px;margin-top:28px;background:none;border:1.5px solid var(--rule);border-radius:999px;color:var(--ink-2);cursor:pointer;padding:8px 16px;transition:border-color .2s,color .2s}
+.back:hover{color:var(--ink);border-color:var(--line)}
+.p-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.p-hero .txt{padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;gap:20px;min-width:0}
+.p-hero h1{font-size:clamp(2.4rem,5.6vw,4.2rem);letter-spacing:-.04em;line-height:1}
+.p-hero .fig{border-left:1px solid var(--rule);background:var(--paper);display:flex;align-items:center;justify-content:center;min-width:0;position:relative}
+.p-hero .fig img{width:100%;height:100%;object-fit:cover;max-height:560px}
+.p-hero .fig svg{width:100%;height:auto;padding:20px}
+@media (max-width:820px){.p-hero{grid-template-columns:1fr}.p-hero .fig{border-left:0;border-top:1px solid var(--rule)}}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid var(--rule)}
+.spec div{padding:12px 0;display:flex;flex-direction:column;gap:2px}
+.spec small{font-size:.75rem;font-weight:500;color:var(--ink-2)}
+.spec b{font-weight:600;font-size:.95rem}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+@media (max-width:820px){.two{grid-template-columns:1fr;gap:32px}}
+.prose{display:flex;flex-direction:column;gap:14px;max-width:65ch}
+.prose > p{color:var(--ink-2)}
+.prose h3{font-size:1.5rem;letter-spacing:-.03em;margin-top:8px}
+.prose ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.prose li{padding-left:24px;position:relative;color:var(--ink-2)}
+
+figure{margin:0;border:1px solid var(--rule);border-radius:var(--r);overflow:hidden;background:var(--panel)}
+figure img{width:100%;object-fit:cover}
+figcaption{display:flex;gap:10px;padding:12px 16px;border-top:1px solid var(--rule);font-size:.85rem;color:var(--ink-2)}
+figcaption .mono{color:var(--accent);flex:none}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.gallery img{aspect-ratio:3/4}
+@media (max-width:760px){.gallery{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.gallery{grid-template-columns:1fr}}
+
+/* process steps, numbered with outlined circles */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--rule);border-radius:var(--r);overflow:hidden;background:var(--panel);counter-reset:step}
+.step{padding:24px 20px;border-left:1px solid var(--rule);display:flex;flex-direction:column;gap:8px;min-width:0}
+.step::before{counter-increment:step;content:"0" counter(step);display:grid;place-items:center;width:54px;height:54px;border:1.5px solid var(--line);border-radius:50%;font-size:1.05rem;margin-bottom:8px}
+.step:first-child{border-left:0}
+.step .mono{color:var(--accent)}
+.step h4{margin:0;font-family:var(--display);font-weight:700;letter-spacing:-.02em;font-size:1.3rem}
+.step p{font-size:.92rem;color:var(--ink-2)}
+@media (max-width:820px){.steps{grid-template-columns:1fr 1fr}.step:nth-child(3){border-left:0}.step:nth-child(n+3){border-top:1px solid var(--rule)}}
+@media (max-width:480px){.steps{grid-template-columns:1fr}.step{border-left:0!important}.step+.step{border-top:1px solid var(--rule)}}
+
+.diagram{border:1px solid var(--rule);border-radius:var(--r);background:var(--panel);overflow-x:auto}
+.diagram svg{display:block;min-width:640px;width:100%;height:auto}
+.diagram .cap{display:flex;justify-content:space-between;gap:10px;padding:12px 16px;border-top:1px solid var(--rule);color:var(--ink-2);font-size:.85rem;flex-wrap:wrap}
+/* svg tokens */
+.s-box{fill:var(--paper);stroke:rgba(255,255,255,.7);stroke-width:1.5}
+.diagram .s-box,.pcard .s-box{rx:10px}
+.s-box.hot{fill:#0E2236;stroke:var(--accent)}
+.s-wire{fill:none;stroke:rgba(255,255,255,.5);stroke-width:1.5}
+.s-sig{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:6 6;animation:flow 1.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.s-t{fill:var(--ink);font-family:var(--body);font-size:11px}
+.s-tb{fill:var(--ink);font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:-.01em}
+.s-ts{fill:var(--ink-2);font-family:var(--body);font-size:10px}
+.s-tc{fill:var(--accent);font-family:var(--body);font-weight:600;font-size:9.5px;letter-spacing:.06em}
+.s-dot{fill:var(--accent)}
+.pcard .s-tb{font-size:13px}
+
+.log{font-size:.85rem}
+.nextgen{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.nextgen figure{display:flex;flex-direction:column}
+.nextgen .stage{flex:1;background:radial-gradient(circle at 50% 40%,#F6F9FC,#C9D4E0);display:flex;align-items:center;justify-content:center;padding:24px}
+.nextgen .stage img{width:100%;height:auto;object-fit:contain;max-height:480px}
+@media (max-width:760px){.nextgen{grid-template-columns:1fr}}
+.timeline{display:grid;gap:0;border:1px solid var(--rule);border-radius:var(--r);overflow:hidden;background:var(--panel)}
+.tl{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--rule)}
+.tl:last-child{border-bottom:0}
+.tl i{width:16px;height:16px;border:1.5px solid var(--line);border-radius:50%;justify-self:center}
+.tl.done i{background:var(--ink)}
+.tl.wip i{border-color:var(--accent);background:var(--accent-soft)}
+.tl span:last-child{white-space:nowrap;color:var(--ink-2)}
+.next{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--rule);margin-top:72px;padding-block:28px 64px;flex-wrap:wrap}
+.next button{background:none;border:0;color:inherit;cursor:pointer;text-align:left;padding:0;display:flex;flex-direction:column;gap:4px}
+.next button .mono{color:var(--ink-2)}
+.next button:last-child{text-align:right;align-items:flex-end}
+.next b{font-family:var(--display);font-weight:700;letter-spacing:-.03em;font-size:1.6rem;transition:color .2s}
+.next button:hover b{color:var(--accent)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-size:.85rem;font-weight:500;z-index:50}
+
+[data-view]{animation:in .35s ease both}
+@keyframes in{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" data-go="home" aria-label="Steven Pham, home">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 14 h4 l2-6 l3 9 l2-5 h7" fill="none" stroke="var(--accent)" stroke-width="1.8"/></svg>
+      Steven Pham
+    </a>
+    <nav class="nav" aria-label="Main">
+      <button data-scroll="work">Work</button>
+      <button data-scroll="experience" class="hide-s">Experience</button>
+      <button data-scroll="contact">Contact</button>
+      <button class="cta" data-resume>Résumé</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ═══════════ HOME ═══════════ -->
+<div data-view="home">
+  <div class="wrap">
+    <div class="sheet">
+      <div class="ruler" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+      <div class="hero">
+        <div class="hero-main">
+          <span class="mono" style="color:var(--ink-2)">Electrical Engineering · University at Buffalo</span>
+          <h1>Steven Pham <span class="trace">Hardware &amp; embedded systems</span></h1>
+          <p class="lede">I'm an EE student who has shipped <em>3,000+ production units</em> of an automotive diagnostic device, and I'm now designing a portable hi-fi audio player from the PCB up.</p>
+          <div class="btns">
+            <button class="btn" data-scroll="work">See projects ↓</button>
+            <button class="btn ghost" data-resume>Download résumé</button>
+          </div>
+        </div>
+        <aside class="hero-side">
+          <div class="photo">
+            <img src="img/headshot.jpg" alt="Portrait of Steven Pham" width="480" height="480">
+            <span class="tag mono">Steven Pham</span>
+          </div>
+          <dl class="facts">
+            <div><dt>Status</dt><dd><span class="status-dot"></span>Seeking Summer 2027 internships</dd></div>
+            <div><dt>Focus</dt><dd>Audio electronics, embedded systems, automotive</dd></div>
+            <div><dt>Degree</dt><dd>B.S. Electrical Engineering, May 2029</dd></div>
+            <div class="last"><dt>Based</dt><dd>Buffalo, NY</dd></div>
+          </dl>
+        </aside>
+      </div>
+      <div class="titleblock">
+        <div><small>Title</small><b>Engineering portfolio</b></div>
+        <div><small>Drawn by</small><b>S. Pham</b></div>
+        <div><small>Program</small><b>EOP Scholar</b></div>
+        <div><small>Rev</small><b>B · Nov 2026</b></div>
+        <div><small>Sheet</small><b>1 of 4</b></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="block" id="work">
+    <div class="wrap">
+      <div class="sec-head"><h2>Selected work</h2><span class="mono">Sheets 2–4 · click to open</span></div>
+      <div class="projects">
+        <a class="pcard" href="#hifi-player" data-go="hifi-player">
+          <div class="thumb"><img src="img/mp3-parts.jpg" alt="ESP32, DAC breakout, battery and breadboard laid out on a desk" loading="lazy"></div>
+          <div class="meta"><span class="mono">Sheet 2 · 2026</span><span class="state wip">In progress</span></div>
+          <div class="body">
+            <h3>Portable Hi-Fi Audio Player</h3>
+            <p>An iPod-sized music player with a single click-wheel knob, an I²S DAC, and a custom KiCad PCB.</p>
+            <div class="chips"><span class="chip">ESP32</span><span class="chip">C++</span><span class="chip">I²S</span><span class="chip">KiCad</span></div>
+          </div>
+        </a>
+        <a class="pcard" href="#apex" data-go="apex">
+          <div class="thumb"><img src="img/apex-internals.jpg" alt="Opened APEX unit showing Raspberry Pi compute module board and battery" loading="lazy"></div>
+          <div class="meta"><span class="mono">Sheet 3 · 2023–24</span><span class="state done">Shipped</span></div>
+          <div class="body">
+            <h3>APEX Engine Diagnostic Module</h3>
+            <p>Production lead for ACV Auctions' engine-sound diagnostic tool. Flashed, built, and tested 3,000+ units.</p>
+            <div class="chips"><span class="chip">Raspberry Pi</span><span class="chip">Firmware</span><span class="chip">Test</span><span class="chip">Production</span></div>
+          </div>
+        </a>
+        <a class="pcard" href="#quickjot" data-go="quickjot">
+          <div class="thumb">
+            <svg viewBox="0 0 400 300" aria-label="QuickJot pipeline sketch" role="img">
+              <g transform="translate(40 70)">
+                <rect class="s-box hot" x="0" y="40" width="80" height="80"/><text class="s-tc" x="12" y="62">IN</text><text class="s-tb" x="12" y="96">VOICE</text>
+                <path class="s-sig" d="M80 80 H130"/>
+                <rect class="s-box" x="130" y="40" width="80" height="80"/><text class="s-tc" x="142" y="62">ASR</text><text class="s-tb" x="142" y="96">WHISPER</text>
+                <path class="s-sig" d="M210 80 H260"/>
+                <rect class="s-box" x="260" y="40" width="80" height="80"/><text class="s-tc" x="272" y="62">LLM</text><text class="s-tb" x="272" y="96">LINK</text>
+                <path class="s-wire" d="M300 120 V160 H40 V120" stroke-dasharray="3 4"/><text class="s-ts" x="110" y="176">relates to past entries</text>
+              </g>
+            </svg>
+          </div>
+          <div class="meta"><span class="mono">Sheet 4 · 2026</span><span class="state wip">In progress</span></div>
+          <div class="body">
+            <h3>QuickJot</h3>
+            <p>A voice-journaling web app I co-founded through the UB Forge Fellowship. Speak, and it organizes and connects your thoughts.</p>
+            <div class="chips"><span class="chip">JavaScript</span><span class="chip">Whisper</span><span class="chip">LLMs</span><span class="chip">UB Forge</span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="experience">
+    <div class="wrap">
+      <div class="sec-head"><h2>Experience</h2><span class="mono">Most recent first</span></div>
+      <div class="xp">
+        <div class="xp-row">
+          <div class="xp-when"><span class="mono">Fall 2026 – Present</span><b>Buffalo, NY</b></div>
+          <div class="xp-body">
+            <h3>Forge Fellow</h3>
+            <span class="org">UB Forge · Forge Fellowship</span>
+            <ul>
+              <li>Selected through a competitive application and interview for UB Forge's cohort of student builders and founders.</li>
+              <li>Co-founded QuickJot and lead its development: product design, the web app's interface, audio input, and speech-to-text integration.</li>
+              <li>Co-author evidence-backed project proposals, present progress at weekly check-ins and demo days, and attend investor events and 43North showcases.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="xp-row">
+          <div class="xp-when"><span class="mono">Apr 2023 – Oct 2024</span><b>Buffalo, NY</b></div>
+          <div class="xp-body">
+            <h3>Electrical Engineering Intern</h3>
+            <a class="org" href="https://web.archive.org/web/20250324150802/https://www.trescadesign.com/" target="_blank" rel="noopener" style="text-decoration:none">Tresca Design ↗</a>
+            <ul>
+              <li>Generated $100K+ in annual savings by bringing diagnostic-unit manufacturing in-house, organizing workstations, and logging every unit in the company tracking database.</li>
+              <li>Recruited from a high school externship and brought back as a salaried intern. Ran a two-person production team with minimal oversight, completing 150+ builds and 50+ refurbishments per week.</li>
+              <li>Trained two University at Buffalo externs in battery-module assembly to expand production capacity.</li>
+              <li>Supported senior engineers on APEX and We Radiate: assembled prototypes, managed parts logistics with ACV Auctions, and wrote test procedures, failure reports, memos, and proposals.</li>
+              <li>Redesigned the company website in HTML/CSS, modeled on Apple's scrolling product pages. The design became the blueprint for the professionally built production site. <a href="https://web.archive.org/web/20250324150802/https://www.trescadesign.com/" target="_blank" rel="noopener" style="color:var(--accent)">See the site (archived) ↗</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <div class="l">
+          <span class="mono" style="color:var(--accent)">Open to Summer 2027 internships</span>
+          <h2>Let's build something.</h2>
+          <p style="color:var(--ink-2);max-width:42ch">I'm looking for hardware design roles in audio electronics or automotive. The fastest way to reach me is email.</p>
+          <div class="btns"><button class="btn" data-resume>Download résumé (PDF)</button></div>
+        </div>
+        <div class="r">
+          <div class="lnk"><span class="k mono">Email</span><span class="v" id="email">spham2@buffalo.edu</span><button class="mono" data-copy="spham2@buffalo.edu" id="copy-email">Copy</button></div>
+          <a class="lnk" href="https://www.linkedin.com/in/steven-pham-engineering/" target="_blank" rel="noopener"><span class="k mono">LinkedIn</span><span class="v">in/steven-pham-engineering ↗</span></a>
+          <a class="lnk" href="https://github.com/spham2mail-star" target="_blank" rel="noopener"><span class="k mono">GitHub</span><span class="v">spham2mail-star ↗</span></a>        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════ HI-FI PLAYER ═══════════ -->
+<div data-view="hifi-player" hidden>
+  <div class="wrap">
+    <button class="back mono" data-go="home">← All projects</button>
+    <div class="sheet">
+      <div class="ruler" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+      <div class="p-hero">
+        <div class="txt">
+          <span class="mono" style="color:var(--accent)">Sheet 2 · Individual project</span>
+          <h1>Portable Hi-Fi Audio Player</h1>
+          <p class="lede">A dedicated, offline music player. iPod-sized, one knob that turns and clicks, and audio quality a phone can't match.</p>
+          <div class="spec">
+            <div><small>Role</small><b>Lead product / design engineer</b></div>
+            <div><small>Started</small><b>Summer 2026</b></div>
+            <div><small>Status</small><b>Custom PCB in design</b></div>
+          </div>
+          <div class="btns"><a class="btn" href="https://github.com/spham2mail-star/arduinoesp32mp3player/tree/main" target="_blank" rel="noopener">Code on GitHub ↗</a></div>
+        </div>
+        <div class="fig"><img src="img/mp3-parts.jpg" alt="Prototype parts: ESP32 dev board, SD card module, LiPo battery, perfboard, and breadboard kit"></div>
+      </div>
+      <div class="titleblock">
+        <div><small>Title</small><b>Hi-fi audio player</b></div>
+        <div><small>MCU</small><b>ESP32</b></div>
+        <div><small>Bus</small><b>I²S</b></div>
+        <div><small>EDA</small><b>KiCad</b></div>
+        <div><small>Sheet</small><b>2 of 4</b></div>
+      </div>
+    </div>
+
+    <section class="block">
+      <div class="two">
+        <div class="prose">
+          <h3>Why build it</h3>
+          <p>I wanted a high-fidelity way to listen to music and podcasts away from my phone. Affordable, customizable hi-fi portable players are hard to find, so I decided to design one from scratch.</p>
+          <ul>
+            <li>A distraction-free device that does one thing: play music well.</li>
+            <li>Proof that custom consumer electronics can be built independently, combining microcontroller firmware, CAD enclosures, SD storage, and I²S audio.</li>
+          </ul>
+          <h3>What I built</h3>
+          <ul>
+            <li>A perfboard prototype interfacing an ESP32 with a PCM5102 I²S DAC, MAX98357A amplifier, microSD module, LCD, rotary-knob controls, and USB-C charging.</li>
+            <li>C++ firmware for I²S audio streaming, SD file-system parsing, and LCD menus with play/pause, skip, and volume.</li>
+            <li>Debugged file-ordering and playback-loop errors in the firmware.</li>
+          </ul>
+        </div>
+        <div class="prose">
+          <h3>Build log</h3>
+          <div class="timeline">
+            <div class="tl done"><i></i><span>Breadboard prototype, audio through open-back headphones</span><span class="mono">Done</span></div>
+            <div class="tl done"><i></i><span>Perfboard build with LCD, knob, and USB-C charging</span><span class="mono">Done</span></div>
+            <div class="tl done"><i></i><span>Firmware: I²S streaming, SD parsing, menus</span><span class="mono">Done</span></div>
+            <div class="tl wip"><i></i><span>Custom KiCad PCB with higher-grade audio parts</span><span class="mono" style="color:var(--accent)">Now</span></div>
+            <div class="tl wip"><i></i><span>Structural enclosure, single front knob</span><span class="mono" style="color:var(--accent)">Now</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="sec-head"><h2>Signal path</h2><span class="mono">Block diagram · prototype rev</span></div>
+      <div class="diagram">
+        <svg viewBox="0 0 900 340" role="img" aria-label="Block diagram: microSD and rotary knob feed the ESP32, which drives the LCD and sends I2S audio to the DAC and amplifier. USB-C charges the battery which powers the system.">
+          <!-- storage -->
+          <rect class="s-box" x="30" y="40" width="140" height="70"/><text class="s-tc" x="44" y="60">J1</text><text class="s-tb" x="44" y="88">microSD</text><text class="s-ts" x="44" y="102">FAT file system</text>
+          <!-- knob -->
+          <rect class="s-box" x="30" y="150" width="140" height="70"/><text class="s-tc" x="44" y="170">SW1</text><text class="s-tb" x="44" y="198">Rotary knob</text><text class="s-ts" x="44" y="212">turn + click</text>
+          <!-- MCU -->
+          <rect class="s-box hot" x="280" y="60" width="180" height="150"/><text class="s-tc" x="296" y="82">U1</text><text class="s-tb" x="296" y="120" style="font-size:24px">ESP32</text><text class="s-ts" x="296" y="140">C++ firmware</text><text class="s-ts" x="296" y="156">menus · playback · volume</text>
+          <!-- LCD -->
+          <rect class="s-box" x="280" y="250" width="180" height="60"/><text class="s-tc" x="296" y="270">DS1</text><text class="s-tb" x="296" y="296">LCD display</text>
+          <!-- DAC -->
+          <rect class="s-box" x="560" y="60" width="140" height="70"/><text class="s-tc" x="574" y="80">U2</text><text class="s-tb" x="574" y="108">PCM5102 DAC</text><text class="s-ts" x="574" y="122">I²S → analog</text>
+          <!-- AMP -->
+          <rect class="s-box" x="560" y="160" width="140" height="70"/><text class="s-tc" x="574" y="180">U3</text><text class="s-tb" x="574" y="208">MAX98357A</text><text class="s-ts" x="574" y="222">amplifier</text>
+          <!-- out -->
+          <rect class="s-box" x="780" y="95" width="90" height="70"/><text class="s-tc" x="794" y="115">J2</text><text class="s-tb" x="794" y="143">Audio out</text>
+          <!-- power -->
+          <rect class="s-box" x="560" y="260" width="140" height="56"/><text class="s-tc" x="574" y="280">J3 / BT1</text><text class="s-tb" x="574" y="304">USB-C + LiPo</text>
+          <!-- wires -->
+          <path class="s-wire" d="M170 75 H280"/><text class="s-ts" x="186" y="68">SPI</text>
+          <path class="s-wire" d="M170 185 H220 V170 H280"/><text class="s-ts" x="186" y="178">GPIO</text>
+          <path class="s-wire" d="M370 210 V250"/>
+          <path class="s-sig" d="M460 95 H560"/><text class="s-tc" x="478" y="88">I²S · BCLK/LRCK/DIN</text>
+          <path class="s-sig" d="M460 185 H560"/><text class="s-tc" x="490" y="178">I²S</text>
+          <path class="s-sig" d="M700 95 H740 V130 H780"/><path class="s-sig" d="M700 195 H740 V130"/>
+          <path class="s-wire" d="M560 288 H500 V200 H460" stroke-dasharray="3 4"/><text class="s-ts" x="476" y="250">3.3 V / VBAT</text>
+          <circle class="s-dot" cx="740" cy="130" r="4"/>
+        </svg>
+        <div class="cap"><span class="mono" style="color:var(--accent)">Fig. 2.1</span><span>Copper dashed lines carry digital audio. Parts as built on the perfboard prototype; the custom PCB moves to higher-grade audio components.</span></div>
+      </div>
+    </section>
+
+    <div class="next">
+      <button data-go="home"><span class="mono">← Back</span><b>All projects</b></button>
+      <button data-go="apex"><span class="mono">Next sheet →</span><b>APEX module</b></button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ APEX ═══════════ -->
+<div data-view="apex" hidden>
+  <div class="wrap">
+    <button class="back mono" data-go="home">← All projects</button>
+    <div class="sheet">
+      <div class="ruler" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+      <div class="p-hero">
+        <div class="txt">
+          <span class="mono" style="color:var(--accent)">Sheet 3 · Tresca Design for ACV Auctions</span>
+          <h1>APEX Engine Diagnostic Module</h1>
+          <p class="lede">APEX sits in the center of a car's engine bay and records engine sound with multiple microphones and a vibration sensor, so inspectors and buyers can catch mechanical problems photos can't show.</p>
+          <div class="spec">
+            <div><small>Role</small><b>Production lead</b></div>
+            <div><small>Dates</small><b>Apr 2023 – Oct 2024</b></div>
+            <div><small>Platform</small><b>Raspberry Pi</b></div>
+          </div>
+        </div>
+        <div class="fig"><img src="img/apex-internals.jpg" alt="An APEX unit opened up: orange case with Raspberry Pi compute module carrier board, black lid holding the battery pack"></div>
+      </div>
+      <div class="titleblock">
+        <div><small>Title</small><b>APEX diagnostic module</b></div>
+        <div><small>Client</small><b>ACV Auctions</b></div>
+        <div><small>Units</small><b>3,000+</b></div>
+        <div><small>Status</small><b>Shipped</b></div>
+        <div><small>Sheet</small><b>3 of 4</b></div>
+      </div>
+    </div>
+
+    <section class="block">
+      <div class="stats">
+        <div class="stat"><b>3,000+</b><span>units flashed, refurbished, and tested</span></div>
+        <div class="stat"><b>$100K+</b><span>annual savings from in-house manufacturing</span></div>
+        <div class="stat"><b>150+</b><span>completed builds per week</span></div>
+        <div class="stat"><b>50+</b><span>refurbishments per week</span></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="sec-head"><h2>Production line</h2><span class="mono">How each unit moved through the bench</span></div>
+      <div class="steps">
+        <div class="step"><span class="mono">Stage 1</span><h4>Flash</h4><p>Wrote firmware to each Raspberry Pi board and assigned it a unique device ID.</p></div>
+        <div class="step"><span class="mono">Stage 2</span><h4>Assemble</h4><p>Built in large parallel batches (battery modules, microphone and case fittings, board mounting) sized to parts on hand instead of fixed daily quotas.</p></div>
+        <div class="step"><span class="mono">Stage 3</span><h4>Validate</h4><p>Tested every unit with proprietary diagnostic apps. Reflashed or replaced parts on audio-pickup failures.</p></div>
+        <div class="step"><span class="mono">Stage 4</span><h4>Log</h4><p>Labeled each unit and recorded it for full traceability.</p></div>
+      </div>
+      <div class="tbl-wrap" style="margin-top:20px">
+        <table class="bom log">
+          <thead><tr><th>Serial</th><th>Batch date</th><th>Firmware</th><th>Salvageability</th></tr></thead>
+          <tbody><tr><td colspan="4" style="color:var(--ink-2);font-family:var(--body);font-size:.9rem;white-space:normal">Fields tracked for every unit in the traceability log.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="two">
+        <div class="prose">
+          <h3>My role</h3>
+          <ul>
+            <li>Ran a two-person production team with minimal oversight and met every client and event delivery deadline.</li>
+            <li>Brought manufacturing in-house instead of outsourcing it, which saved the company over $100K a year.</li>
+            <li>Trained two University at Buffalo externs in battery-module assembly to add capacity.</li>
+            <li>Managed inventory and parts logistics with ACV Auctions so components were ordered ahead of builds.</li>
+            <li>Wrote test procedures, failure reports, memos, and project proposals for senior engineers.</li>
+          </ul>
+        </div>
+        <figure>
+          <img src="img/apex-render.jpg" alt="Exploded render of the APEX device: lid, circuit board, case with orange waveform graphic, battery, and base" style="aspect-ratio:734/477" loading="lazy">
+          <figcaption><span class="mono">Fig. 3.1</span><span>Exploded view of the APEX enclosure stack. Render courtesy of ACV Auctions.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="sec-head"><h2>Next generation</h2><span class="mono">Redesigned APEX enclosure</span></div>
+      <div class="nextgen">
+        <figure>
+          <div class="stage"><img src="img/apex-next-exploded.webp" alt="Exploded render of the next-generation APEX: octagonal blue-grey lid with speaker grilles, Raspberry Pi compute module carrier board with USB-C, perimeter gasket, and base with threaded inserts and screws" width="900" height="819" loading="lazy"></div>
+          <figcaption><span class="mono">Fig. 3.2</span><span>Exploded view: lid, carrier board with compute module, perimeter gasket, and base with threaded inserts.</span></figcaption>
+        </figure>
+        <figure>
+          <div class="stage"><img src="img/apex-next.webp" alt="Render of the assembled next-generation APEX unit covered in water droplets" width="636" height="604" loading="lazy"></div>
+          <figcaption><span class="mono">Fig. 3.3</span><span>Assembled unit with a sealed housing.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="gallery">
+        <figure><img src="img/apex-shelf.jpg" alt="Shelves of assembled APEX units and boxed retail packages" loading="lazy"><figcaption><span class="mono">Fig. 3.4</span><span>Batches staged by assembly state.</span></figcaption></figure>
+        <figure><img src="img/apex-cases.jpg" alt="Box of orange APEX protective covers" loading="lazy"><figcaption><span class="mono">Fig. 3.5</span><span>Protective covers ready for kitting.</span></figcaption></figure>
+        <figure><img src="img/apex-floor.jpg" alt="Tresca Design production floor with shelving and pallet jack" loading="lazy"><figcaption><span class="mono">Fig. 3.6</span><span>The production floor at Tresca Design.</span></figcaption></figure>
+      </div>
+    </section>
+
+    <div class="next">
+      <button data-go="hifi-player"><span class="mono">← Previous sheet</span><b>Hi-fi player</b></button>
+      <button data-go="quickjot"><span class="mono">Next sheet →</span><b>QuickJot</b></button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ QUICKJOT ═══════════ -->
+<div data-view="quickjot" hidden>
+  <div class="wrap">
+    <button class="back mono" data-go="home">← All projects</button>
+    <div class="sheet">
+      <div class="ruler" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+      <div class="p-hero">
+        <div class="txt">
+          <span class="mono" style="color:var(--accent)">Sheet 4 · UB Forge Fellowship</span>
+          <h1>QuickJot</h1>
+          <p class="lede">A voice-journaling web app that helps people see patterns in their own thinking. Talk or type, and QuickJot organizes the entry and links it to what you've said before.</p>
+          <div class="spec">
+            <div><small>Role</small><b>Co-founder &amp; lead developer</b></div>
+            <div><small>Program</small><b>UB Forge, Fall 2026</b></div>
+            <div><small>Status</small><b>In development</b></div>
+          </div>
+        </div>
+        <div class="fig">
+          <svg viewBox="0 0 320 400" role="img" aria-label="Wireframe of the QuickJot phone interface with a record button and recent entries">
+            <rect class="s-box" x="70" y="20" width="180" height="360" rx="22"/>
+            <rect x="130" y="32" width="60" height="6" rx="3" style="fill:var(--rule)"/>
+            <text class="s-tc" x="90" y="70">TODAY</text>
+            <text class="s-tb" x="90" y="92">Journal</text>
+            <rect class="s-box" x="90" y="108" width="140" height="44"/><text class="s-ts" x="100" y="126">Morning walk thoughts</text><text class="s-tc" x="100" y="142">linked · 3</text>
+            <rect class="s-box" x="90" y="160" width="140" height="44"/><text class="s-ts" x="100" y="178">Studio session idea</text><text class="s-tc" x="100" y="194">linked · 1</text>
+            <rect class="s-box" x="90" y="212" width="140" height="44"/><text class="s-ts" x="100" y="230">Weekly reflection</text><text class="s-tc" x="100" y="246">insight</text>
+            <circle cx="160" cy="306" r="28" style="fill:var(--accent)"/>
+            <rect x="153" y="292" width="14" height="22" rx="7" style="fill:var(--paper)"/>
+            <path d="M147 308 a13 13 0 0 0 26 0 M160 321 v6" style="fill:none;stroke:var(--paper);stroke-width:2"/>
+            <path class="s-wire" d="M90 352 H230" style="stroke:var(--rule)"/>
+            <text class="s-ts" x="20" y="306">REC</text><path class="s-wire" d="M44 302 H128" stroke-dasharray="3 3"/>
+            <text class="s-ts" x="248" y="130">ENTRY</text><path class="s-wire" d="M246 126 H232" stroke-dasharray="3 3"/>
+          </svg>
+        </div>
+      </div>
+      <div class="titleblock">
+        <div><small>Title</small><b>QuickJot web app</b></div>
+        <div><small>Stack</small><b>JS · HTML/CSS</b></div>
+        <div><small>Speech</small><b>Whisper</b></div>
+        <div><small>Model</small><b>LLM</b></div>
+        <div><small>Sheet</small><b>4 of 4</b></div>
+      </div>
+    </div>
+
+    <section class="block">
+      <div class="sec-head"><h2>Entry pipeline</h2><span class="mono">What happens after you speak</span></div>
+      <div class="diagram">
+        <svg viewBox="0 0 900 230" role="img" aria-label="Pipeline: voice recording goes to Whisper transcription, then an LLM dates, cleans and titles the entry, then links it to related past entries, which feed the categories and insights pages.">
+          <rect class="s-box hot" x="20" y="60" width="140" height="80"/><text class="s-tc" x="34" y="80">01 CAPTURE</text><text class="s-tb" x="34" y="108">Voice / text</text><text class="s-ts" x="34" y="124">audio input config</text>
+          <path class="s-sig" d="M160 100 H200"/>
+          <rect class="s-box" x="200" y="60" width="150" height="80"/><text class="s-tc" x="214" y="80">02 TRANSCRIBE</text><text class="s-tb" x="214" y="108">Whisper</text><text class="s-ts" x="214" y="124">speech → text</text>
+          <path class="s-sig" d="M350 100 H390"/>
+          <rect class="s-box" x="390" y="60" width="160" height="80"/><text class="s-tc" x="404" y="80">03 STRUCTURE</text><text class="s-tb" x="404" y="108">LLM pass</text><text class="s-ts" x="404" y="124">date · clean up · title</text>
+          <path class="s-sig" d="M550 100 H590"/>
+          <rect class="s-box" x="590" y="60" width="150" height="80"/><text class="s-tc" x="604" y="80">04 CONNECT</text><text class="s-tb" x="604" y="108">Link entries</text><text class="s-ts" x="604" y="124">keeps original dates</text>
+          <path class="s-sig" d="M740 100 H780"/>
+          <rect class="s-box" x="780" y="60" width="100" height="80"/><text class="s-tc" x="794" y="80">05 VIEW</text><text class="s-tb" x="794" y="108">Insights</text><text class="s-ts" x="794" y="124">patterns</text>
+          <path class="s-wire" d="M665 140 V185 H95 V140" stroke-dasharray="3 4"/><text class="s-ts" x="300" y="202">new ideas relate back to past entries</text>
+        </svg>
+        <div class="cap"><span class="mono" style="color:var(--accent)">Fig. 4.1</span><span>Each stage is a real step in the order an entry passes through it.</span></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="two">
+        <div class="prose">
+          <h3>What I'm building</h3>
+          <ul>
+            <li>The web app's interface: navigation, voice recording, and the home, category, and note pages, all working.</li>
+            <li>Audio input configuration and integration with speech-to-text models.</li>
+            <li>A pipeline that transcribes entries with Whisper and uses an LLM to date, clean up, and title them, then links new ideas to related past entries while keeping their original dates.</li>
+          </ul>
+        </div>
+        <div class="prose">
+          <h3>Through UB Forge</h3>
+          <p>I was selected for the Forge Fellowship through a competitive application and interview. QuickJot is my cohort project. I co-author evidence-backed proposals, present progress at weekly check-ins and demo days, and attend investor events and 43North showcases.</p>
+          <p style="color:var(--ink-2)">The goal is a fast-capture daily journal that feels calm. It reflects your thinking back to you instead of acting like another AI assistant.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="next">
+      <button data-go="apex"><span class="mono">← Previous sheet</span><b>APEX module</b></button>
+      <button data-go="home"><span class="mono">Back to start →</span><b>All projects</b></button>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer><div class="wrap"><span class="mono">© 2026 Steven Pham</span><span class="mono">Drawn in HTML · Buffalo, NY</span></div></footer>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+(function(){
+  const views=[...document.querySelectorAll('[data-view]')];
+  const names=views.map(v=>v.dataset.view);
+  let pendingScroll=null;
+  function show(){
+    const h=(location.hash||'').slice(1);
+    const name=names.includes(h)?h:'home';
+    views.forEach(v=>{v.hidden=v.dataset.view!==name});
+    if(pendingScroll && name==='home'){
+      const el=document.getElementById(pendingScroll);pendingScroll=null;
+      requestAnimationFrame(()=>el&&el.scrollIntoView({behavior:'smooth',block:'start'}));
+    } else if(!names.includes(h) && h && document.getElementById(h)){ /* plain section anchor */ }
+    else window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',show);
+  show();
+
+  document.addEventListener('click',e=>{
+    const go=e.target.closest('[data-go]');
+    if(go){e.preventDefault();const n=go.dataset.go;
+      if(n==='home'){ if(location.hash){history.pushState('',document.title,location.pathname+location.search);} show(); }
+      else location.hash=n; return;}
+    const sc=e.target.closest('[data-scroll]');
+    if(sc){const id=sc.dataset.scroll;
+      const onHome=!names.includes((location.hash||'').slice(1))||!location.hash;
+      if(onHome && !document.querySelector('[data-view="home"]').hidden){document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});}
+      else{pendingScroll=id;history.pushState('',document.title,location.pathname+location.search);show();}
+      return;}
+    const cp=e.target.closest('[data-copy]');
+    if(cp){const t=cp.dataset.copy;
+      const ok=()=>toast('Email copied');
+      try{navigator.clipboard.writeText(t).then(ok,()=>{selectText('email');toast('Selected. Press Ctrl/Cmd+C')});}
+      catch(_){selectText('email');toast('Selected. Press Ctrl/Cmd+C');}
+      return;}
+    if(e.target.closest('[data-resume]')){resume();}
+  });
+
+  function selectText(id){const r=document.createRange();r.selectNodeContents(document.getElementById(id));const s=getSelection();s.removeAllRanges();s.addRange(r);}
+  let tt;function toast(m){const el=document.getElementById('toast');el.textContent=m;el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,2400);}
+
+  let dl=null;
+  (async()=>{try{dl=await window.claude?.use?.('downloads');}catch(_){dl=null}})();
+  async function resume(){
+    if(dl){
+      try{
+        const blob=await (await fetch('Steven_Pham_Resume.pdf')).blob();
+        await dl.save({filename:'Steven_Pham_Resume.pdf',data:blob});
+        toast('Résumé saved');
+        return;
+      }catch(err){
+        if(err&&err.code==='declined')return;
+      }
+    }
+    window.open('Steven_Pham_Resume.pdf','_blank','noopener');
+  }
+  // Fallback for viewers where window.open is blocked: swap resume buttons into real links once we know downloads is absent.
+  setTimeout(()=>{ if(!dl){document.querySelectorAll('button[data-resume]').forEach(b=>{const a=document.createElement('a');a.className=b.className;a.href='Steven_Pham_Resume.pdf';a.target='_blank';a.rel='noopener';a.textContent=b.textContent.replace('Download','Open');b.replaceWith(a);});}},window.claude?10500:0);
+})();
+</script>
+
+</body>
+</html>
