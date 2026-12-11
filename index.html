@@ -7,7 +7,7 @@
 <meta name="description" content="Steven Pham, electrical engineering student at the University at Buffalo. Audio hardware, embedded systems, and production engineering.">
 <link rel="preload" as="font" type="font/woff2" href="fonts/instrument-serif-latin-400-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin-wght-normal.woff2" crossorigin>
-<link rel="preload" as="image" href="img/garden.jpg" imagesrcset="img/garden-1200.webp 1200w, img/garden-2000.webp 2000w, img/garden-2576.webp 2576w" imagesizes="(orientation: portrait) 190vh, 110vw" type="image/webp">
+<link rel="preload" as="image" href="img/garden.jpg" imagesrcset="img/garden-1200.webp 1200w, img/garden-2000.webp 2000w, img/garden-2800.webp 2800w, img/garden-3840.webp 3840w" imagesizes="(orientation: portrait) 190vh, 110vw" type="image/webp">
 <style>
 /* ─────────────────────────────────────────────────────────────
    Look: a window onto a garden. Dark wood background (like the
@@ -64,11 +64,9 @@ em,i.s{font-family:var(--serif);font-style:italic}
 .photo-band .ph{position:absolute;inset:-6% -3%;z-index:-2;will-change:transform}
 .photo-band .ph img{width:100%;height:100%;object-fit:cover;animation:drift 28s ease-in-out infinite alternate;animation-play-state:paused}
 .photo-band.live .ph img{animation-play-state:running}
-/* phones see a small, enlarged slice of the photo: treat it as shallow focus through the window, with fine film grain */
-@media (orientation:portrait) and (max-width:820px){
-  .photo-band .ph img{filter:blur(1.6px) saturate(.94)}
-  .photo-band::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/160px 160px;mix-blend-mode:overlay;opacity:.32}
-}
+/* film grain over the photo: a tiny tiled texture, so it stays crisp at any size and costs ~0 bytes */
+.photo-band::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/160px 160px;mix-blend-mode:overlay;opacity:.2}
+@media (orientation:portrait) and (max-width:820px){.photo-band .ph img{filter:blur(1.2px)}.photo-band::before{opacity:.36}}
 @keyframes drift{from{transform:scale(1.04) translate3d(-.6%,0,0) rotate(-.15deg)}to{transform:scale(1.07) translate3d(.6%,-.4%,0) rotate(.1deg)}}
 
 /* hero */
@@ -331,7 +329,7 @@ html{-webkit-tap-highlight-color:transparent}
 <div data-view="home">
 
   <section class="photo-band hero">
-    <div class="ph" data-parallax="0.25"><img src="img/garden.jpg" srcset="img/garden-1200.webp 1200w, img/garden-2000.webp 2000w, img/garden-2576.webp 2576w" sizes="(orientation: portrait) 190vh, 110vw" alt="" fetchpriority="high"></div>
+    <div class="ph" data-parallax="0.25"><img src="img/garden.jpg" srcset="img/garden-1200.webp 1200w, img/garden-2000.webp 2000w, img/garden-2800.webp 2800w, img/garden-3840.webp 3840w" sizes="(orientation: portrait) 190vh, 110vw" alt="" fetchpriority="high"></div>
     <div class="hero-in">
       <span class="label rv">Electrical Engineering · University at Buffalo</span>
       <h1 class="rv" style="--d:.15s">Steven Pham</h1>
@@ -446,7 +444,7 @@ html{-webkit-tap-highlight-color:transparent}
   </section>
 
   <section class="photo-band contact" id="contact">
-    <div class="ph" data-parallax="-0.12"><img src="img/garden.jpg" srcset="img/garden-1200.webp 1200w, img/garden-2000.webp 2000w, img/garden-2576.webp 2576w" sizes="(orientation: portrait) 190vh, 110vw" alt="" loading="lazy"></div>
+    <div class="ph" data-parallax="-0.12"><img src="img/garden.jpg" srcset="img/garden-1200.webp 1200w, img/garden-2000.webp 2000w, img/garden-2800.webp 2800w, img/garden-3840.webp 3840w" sizes="(orientation: portrait) 190vh, 110vw" alt="" loading="lazy"></div>
     <div class="contact-in">
       <span class="label rv">Open to Summer 2027 internships</span>
       <h2 class="rv" style="--d:.1s">Let's build <em>something.</em></h2>
