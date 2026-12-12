@@ -768,6 +768,47 @@ body{font-size:19px}
 @media (prefers-reduced-motion:reduce){.otc-head > .favs-hint{animation:none}}
 
 .favs-top .fh{font-weight:700}
+/* "Off the clock" and the rotating words share the hint's drifting greens */
+.otc-head .p-head h1{
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .06 0 0 0 0 .13 0 0 0 0 .1 0 0 0 3.2 -1.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/220px 220px,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .98 0 0 0 0 .9 0 0 0 3 -1.7'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E") 0 0/180px 180px,
+    linear-gradient(100deg,#6F9A5E 0%,#AFC77A 18%,#E3EBC0 32%,#AFC77A 46%,#5E8B57 62%,#C9D99A 78%,#6F9A5E 100%) 0 50%/300% 100%!important;
+  -webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent;color:transparent;
+  animation:titleflow 9s ease-in-out infinite alternate}
+@keyframes titleflow{from{background-position:0 0,0 0,0% 50%}to{background-position:0 0,0 0,100% 50%}}
+.otc-head .rot-in span{
+  background:linear-gradient(100deg,#6F9A5E 0%,#AFC77A 18%,#E3EBC0 32%,#AFC77A 46%,#5E8B57 62%,#C9D99A 78%,#6F9A5E 100%);
+  background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  animation:hintflow 9s ease-in-out infinite alternate;padding-right:.08em}
+@media (prefers-reduced-motion:reduce){.otc-head .p-head h1,.otc-head .rot-in span{animation:none}}
+
+/* Off the clock: a grainy, lighter green rising from the bottom of the page */
+[data-view="off-the-clock"]{position:relative;isolation:isolate}
+[data-view="off-the-clock"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:min(55vh,600px);z-index:-1;pointer-events:none;opacity:.75;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .78 0 0 0 0 .86 0 0 0 0 .6 0 0 0 1.4 -.78'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E") 0 0/200px 200px,
+    linear-gradient(to top,rgba(120,160,95,.16),rgba(80,120,70,.07) 45%,transparent);
+  -webkit-mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.7) 40%,transparent 100%);mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.7) 40%,transparent 100%)}
+
+/* column text, one notch up */
+@media (min-width:640px){
+  .favs-top .fh{font-size:clamp(1.3rem,2.35vw,2.6rem)}
+  .favs-top .tname i,.favs-top .tdname i,.favs-top .fly li i{font-size:clamp(15.5px,1.5vw,21px)}
+  .favs-top .tname small,.favs-top .tdname small{font-size:clamp(12px,1.17vw,16.5px)}
+  .favs-top .fly p{font-size:clamp(14px,1.27vw,17.5px)}
+  .dish i{font-size:clamp(15px,1.42vw,19.5px)}.dish small{font-size:clamp(12px,1.1vw,15.5px)}
+}
+@media (max-width:639px){.favs-top .tname i,.favs-top .tdname i{font-size:20.5px}.favs-top .tname small,.favs-top .tdname small{font-size:16px}}
+
+/* Media pop-outs open to the left: right-justified, art tucked against the column */
+@media (min-width:640px){
+  .favs-top .media .fly{text-align:right;align-items:flex-end}
+  .favs-top .media .fly img{align-self:flex-end}
+  .favs-top .media .fly li{align-items:flex-end}
+  .favs-top .media .fly p{max-width:34ch}
+}
+
 /* ── phones: simpler, calmer — content shows straight away, little motion ── */
 @media (max-width:760px){
   .rv,.hero .rv{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
@@ -799,6 +840,7 @@ body{font-size:19px}
   .views .v-tall{grid-row:auto}
   .td-fig .layer{transition-duration:.8s!important}
   .rot-in{animation-duration:21s}
+  .otc-head .p-head h1,.otc-head .rot-in span{animation:none!important}
 }
 
 /* reveal */
@@ -1235,45 +1277,7 @@ body{font-size:19px}
       <div class="rv" style="--d:.2s"><h2 class="is-line">Steven Pham is <span class="rot" aria-live="off"><span class="rot-in"><span>Vietnamese</span><span>an engineer</span><span>a climber</span><span>a keyboard enthusiast</span><span>a writer</span><span>a guitarist</span><span>a filmmaker</span><span>Vietnamese</span></span></span><span class="sr-only">Vietnamese, an engineer, a climber, a keyboard enthusiast, a writer, a guitarist and a filmmaker.</span></h2></div>
       <p class="favs-hint"><span class="h-desk">(Hover over an item to expand)</span><span class="h-mob">(Tap an item to expand)</span></p>
       <div class="favs favs-top">
-        <div class="fcol media rv" data-dir="r">
-          <h3 class="fh">Media</h3>
-          <div class="tabs">
-            <div class="tab" tabindex="0"><span class="tname"><i>Music</i><small>R&amp;B and dream pop</small></span>
-              <div class="fly"><img src="img/fav-record.svg" alt="Engraving of a vinyl record" loading="lazy">
-<ul><li><i>Frank Ocean</i></li><li><i>Sade</i></li><li><i>Cocteau Twins</i></li><li><i>Lana Del Rey</i></li><li><i>Charli XCX</i></li></ul>
-          <p>Mostly R&amp;B and dream pop: soft, close-up vocals and hazy textures, with some sharper art-pop when I want the energy up.</p>
-              </div></div>
-            <div class="tab" tabindex="0"><span class="tname"><i>Films</i><small>Four I keep rewatching</small></span>
-              <div class="fly"><img src="img/fav-reel.svg" alt="Engraving of a film reel" loading="lazy">
-<ul>
-            <li><i>About Time</i><small>Richard Curtis, 2013</small></li>
-            <li><i>Past Lives</i><small>Celine Song, 2023</small></li>
-            <li><i>Se7en</i><small>David Fincher, 1995</small></li>
-            <li><i>Bones and All</i><small>Luca Guadagnino, 2022</small></li>
-          </ul>
-              </div></div>
-            <div class="tab" tabindex="0"><span class="tname"><i>Books</i><small>Picture books to the Stoics</small></span>
-              <div class="fly"><img src="img/fav-book.svg" alt="Engraving of an open book" loading="lazy">
-<ul>
-            <li><i>Chrysanthemum</i><small>Kevin Henkes</small></li>
-            <li><i>Flowers for Algernon</i><small>Daniel Keyes</small></li>
-            <li><i>The Butterfly's Burden</i><small>Mahmoud Darwish</small></li>
-            <li><i>Man and His Symbols</i><small>Carl Jung</small></li>
-            <li><i>Meditations</i><small>Marcus Aurelius</small></li>
-            <li><i>Atomic Habits</i><small>James Clear</small></li>
-          </ul>
-              </div></div>
-          </div>
-        </div>
-        <div class="fcol tech rv" data-dir="r" style="--d:.1s">
-          <h3 class="fh">Tech</h3>
-          <ul>
-            <li class="tditem"><span class="tdname"><i>Moondrop Aria 2</i><small>In-ear monitors</small></span><div class="tfly"><div class="td-fig td-mini" data-teardown-static="iem" role="img" aria-label="Moondrop Aria 2, exploded line drawing"></div></div></li>
-            <li class="tditem"><span class="tdname"><i>Wooting keyboard</i><small>Modded: Sticky Rice switches</small></span><div class="tfly"><div class="td-fig td-mini" data-teardown-static="keyboard" role="img" aria-label="Wooting keyboard, exploded line drawing"></div></div></li>
-            <li class="tditem"><span class="tdname"><i>Endgame Gear XM2we</i><small>Wireless mouse</small></span><div class="tfly"><div class="td-fig td-mini" data-teardown-static="mouse" role="img" aria-label="Endgame Gear XM2we, exploded line drawing"></div></div></li>
-          </ul>
-        </div>
-        <div class="fcol hob rv" data-dir="l" style="--d:.15s">
+        <div class="fcol hob rv" data-dir="r">
           <h3 class="fh">Hobbies</h3>
           <div class="tabs">
             <div class="tab" tabindex="0"><span class="tname"><i>Bouldering</i><small>Climbing V6</small></span>
@@ -1316,6 +1320,44 @@ body{font-size:19px}
                 <div class="slot"><img src="img/pompon-head.svg" alt=""><span class="label">Photo to come</span></div>
                 <p>Essays on Substack. Some become scripts for my films.</p>
                 <a class="btn-line" href="#" target="_blank" rel="noopener">Read on Substack ↗</a><!-- TODO: Substack URL -->
+              </div></div>
+          </div>
+        </div>
+        <div class="fcol tech rv" data-dir="r" style="--d:.1s">
+          <h3 class="fh">Tech</h3>
+          <ul>
+            <li class="tditem"><span class="tdname"><i>Moondrop Aria 2</i><small>In-ear monitors</small></span><div class="tfly"><div class="td-fig td-mini" data-teardown-static="iem" role="img" aria-label="Moondrop Aria 2, exploded line drawing"></div></div></li>
+            <li class="tditem"><span class="tdname"><i>Wooting keyboard</i><small>Modded: Sticky Rice switches</small></span><div class="tfly"><div class="td-fig td-mini" data-teardown-static="keyboard" role="img" aria-label="Wooting keyboard, exploded line drawing"></div></div></li>
+            <li class="tditem"><span class="tdname"><i>Endgame Gear XM2we</i><small>Wireless mouse</small></span><div class="tfly"><div class="td-fig td-mini" data-teardown-static="mouse" role="img" aria-label="Endgame Gear XM2we, exploded line drawing"></div></div></li>
+          </ul>
+        </div>
+        <div class="fcol media rv" data-dir="l" style="--d:.15s">
+          <h3 class="fh">Media</h3>
+          <div class="tabs">
+            <div class="tab" tabindex="0"><span class="tname"><i>Music</i><small>R&amp;B and dream pop</small></span>
+              <div class="fly"><img src="img/fav-record.svg" alt="Engraving of a vinyl record" loading="lazy">
+<ul><li><i>Frank Ocean</i></li><li><i>Sade</i></li><li><i>Cocteau Twins</i></li><li><i>Lana Del Rey</i></li><li><i>Charli XCX</i></li></ul>
+          <p>Mostly R&amp;B and dream pop: soft, close-up vocals and hazy textures, with some sharper art-pop when I want the energy up.</p>
+              </div></div>
+            <div class="tab" tabindex="0"><span class="tname"><i>Films</i><small>Four I keep rewatching</small></span>
+              <div class="fly"><img src="img/fav-reel.svg" alt="Engraving of a film reel" loading="lazy">
+<ul>
+            <li><i>About Time</i><small>Richard Curtis, 2013</small></li>
+            <li><i>Past Lives</i><small>Celine Song, 2023</small></li>
+            <li><i>Se7en</i><small>David Fincher, 1995</small></li>
+            <li><i>Bones and All</i><small>Luca Guadagnino, 2022</small></li>
+          </ul>
+              </div></div>
+            <div class="tab" tabindex="0"><span class="tname"><i>Books</i><small>Picture books to the Stoics</small></span>
+              <div class="fly"><img src="img/fav-book.svg" alt="Engraving of an open book" loading="lazy">
+<ul>
+            <li><i>Chrysanthemum</i><small>Kevin Henkes</small></li>
+            <li><i>Flowers for Algernon</i><small>Daniel Keyes</small></li>
+            <li><i>The Butterfly's Burden</i><small>Mahmoud Darwish</small></li>
+            <li><i>Man and His Symbols</i><small>Carl Jung</small></li>
+            <li><i>Meditations</i><small>Marcus Aurelius</small></li>
+            <li><i>Atomic Habits</i><small>James Clear</small></li>
+          </ul>
               </div></div>
           </div>
         </div>
