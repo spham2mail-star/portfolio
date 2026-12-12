@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Steven Pham</title>
 <meta name="description" content="Steven Pham, electrical engineering student at the University at Buffalo. Audio hardware, embedded systems, and production engineering.">
-<link rel="preload" as="font" type="font/woff2" href="fonts/instrument-serif-latin-400-normal.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin-wght-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/libre-caslon-display-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/libre-caslon-condensed-latin-wght-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/eb-garamond-latin-wght-normal.woff2" crossorigin>
 <link rel="preload" as="image" href="img/garden.jpg" imagesrcset="img/garden-1200.webp 1200w, img/garden-2000.webp 2000w, img/garden-2800.webp 2800w, img/garden-3840.webp 3840w" imagesizes="(orientation: portrait) 190vh, 110vw" type="image/webp">
 <style>
 /* ─────────────────────────────────────────────────────────────
@@ -15,41 +16,51 @@
    the top and again at the end. Every color lives in :root.
    ───────────────────────────────────────────────────────────── */
 /* fonts are self-hosted in /fonts so nothing waits on Google */
-@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:"Inter";src:url(fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+/* Libre Caslon Condensed: headings. Caslon is 1700s book type; the condensed cut lets
+   the big headings run edge to edge while staying old-fashioned. */
+/* Libre Caslon Display: the name on the hero only, a full-width high-contrast Caslon */
+@font-face{font-family:"Libre Caslon Display";src:url(fonts/libre-caslon-display-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Libre Caslon Condensed";src:url(fonts/libre-caslon-condensed-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Libre Caslon Condensed";src:url(fonts/libre-caslon-condensed-latin-wght-italic.woff2) format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
+/* EB Garamond: everything else. The Vietnamese files cover accents like ữ, đ, ỏ, ướ */
+@font-face{font-family:"EB Garamond";src:url(fonts/eb-garamond-latin-wght-normal.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"EB Garamond";src:url(fonts/eb-garamond-latin-wght-italic.woff2) format("woff2");font-weight:400 800;font-style:italic;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"EB Garamond";src:url(fonts/eb-garamond-vietnamese-wght-normal.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap;unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"EB Garamond";src:url(fonts/eb-garamond-vietnamese-wght-italic.woff2) format("woff2");font-weight:400 800;font-style:italic;font-display:swap;unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
 :root{
-  --bg:#15120E;          /* dark wood */
-  --bg-2:#1F1A15;        /* recessed panels */
-  --ink:#ECE5D5;         /* cream text */
-  --ink-2:#B1A894;       /* secondary text */
-  --ink-3:#7F7766;       /* tertiary / labels */
-  --rule:rgba(236,229,213,.14);
+  --bg:#102219;          /* deep tea-field green */
+  --bg-2:#163024;        /* recessed panels */
+  --ink:#F3EBDA;         /* cream text */
+  --ink-2:#C2C3AE;       /* secondary text */
+  --ink-3:#8FA08C;       /* tertiary / labels */
+  --rule:rgba(243,235,218,.16);
   --accent:#AFC77A;      /* sunlit leaf green */
   --light:#F6F1E6;       /* text over photo */
-  --serif:"Instrument Serif","Cormorant Garamond",Georgia,"Times New Roman",serif;
-  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --serif:"Libre Caslon Condensed","EB Garamond",Georgia,serif;   /* headings */
+  --sans:"EB Garamond",Georgia,"Times New Roman",serif;                      /* body + labels (name kept so old rules still work) */
+  --viet:"EB Garamond",Georgia,serif;                                        /* anything with Vietnamese accents */
   --max:1240px;
   --gut:clamp(16px,4vw,48px);
   color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{background:var(--bg);scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 [hidden]{display:none!important}
 img{display:block;max-width:100%}
 a{color:inherit}
 p{margin:0}
-h1,h2,h3,h4{font-family:var(--serif);font-weight:400;margin:0;line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
-em,i.s{font-family:var(--serif);font-style:italic}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;margin:0;line-height:1.02;letter-spacing:-.01em;text-wrap:balance;font-optical-sizing:auto}
+h1,h2{font-weight:500;letter-spacing:-.015em;line-height:.9}
+em,i.s{font-family:inherit;font-style:italic}
 ::selection{background:var(--ink);color:var(--bg)}
 :focus-visible{outline:1px solid var(--accent);outline-offset:4px}
 .label{font:500 11px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
 .wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--gut)}
 
 /* ── header ── */
-.top{position:fixed;inset:0 0 auto;z-index:50;color:var(--light);padding-top:env(safe-area-inset-top,0px);text-shadow:0 1px 12px rgba(12,10,7,.45)}
-.top::before{content:"";position:absolute;inset:0 0 -28px;z-index:-1;pointer-events:none;background:linear-gradient(rgba(21,18,14,.72),rgba(21,18,14,.38) 55%,transparent);opacity:0;transition:opacity .35s cubic-bezier(.16,1,.3,1)}
+.top{position:fixed;inset:0 0 auto;z-index:50;color:var(--light);padding-top:env(safe-area-inset-top,0px);text-shadow:0 1px 12px rgba(9,22,15,.45)}
+.top::before{content:"";position:absolute;inset:0 0 -28px;z-index:-1;pointer-events:none;background:linear-gradient(rgba(16,34,25,.72),rgba(16,34,25,.38) 55%,transparent);opacity:0;transition:opacity .35s cubic-bezier(.16,1,.3,1)}
 .top.scrolled::before{opacity:1}
 .top .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:22px}
 .brand{font:400 22px/1 var(--serif);text-decoration:none;letter-spacing:0;color:inherit}
@@ -72,12 +83,12 @@ em,i.s{font-family:var(--serif);font-style:italic}
 /* hero */
 .hero{height:100svh;min-height:560px;display:flex;flex-direction:column;align-items:center;color:var(--light);text-align:center}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:
-  radial-gradient(42% 38% at 50% 34%,rgba(12,10,7,.5),transparent 100%),
-  linear-gradient(to bottom,rgba(12,10,7,.3) 0%,transparent 30%,transparent 72%,var(--bg) 100%)}
+  radial-gradient(42% 38% at 50% 34%,rgba(9,22,15,.5),transparent 100%),
+  linear-gradient(to bottom,rgba(9,22,15,.3) 0%,transparent 30%,transparent 72%,var(--bg) 100%)}
 .hero-in{margin-top:clamp(110px,19vh,190px);display:flex;flex-direction:column;align-items:center;gap:18px;padding-inline:var(--gut)}
-.hero .label{color:rgba(246,241,230,.85);text-shadow:0 1px 12px rgba(10,8,5,.6)}
-.hero h1{font-size:clamp(3rem,7.4vw,6.2rem);text-shadow:0 2px 30px rgba(10,8,5,.45)}
-.hero p{font:italic 400 clamp(1.15rem,1.8vw,1.45rem)/1.3 var(--serif);color:rgba(246,241,230,.92);text-shadow:0 1px 16px rgba(10,8,5,.6)}
+.hero .label{color:rgba(246,241,230,.85);text-shadow:0 1px 12px rgba(7,18,12,.6)}
+.hero h1{font-size:clamp(3rem,7.4vw,6.2rem);text-shadow:0 2px 30px rgba(7,18,12,.45)}
+.hero p{font:italic 400 clamp(1.15rem,1.8vw,1.45rem)/1.3 var(--serif);color:rgba(246,241,230,.92);text-shadow:0 1px 16px rgba(7,18,12,.6)}
 .scroll-cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--ink-2)}
 .scroll-cue i{width:1px;height:46px;background:linear-gradient(var(--ink-2),transparent);animation:cue 2.4s ease-in-out infinite;transform-origin:top}
 @keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
@@ -146,7 +157,7 @@ ul.ln li::before{content:"";position:absolute;left:0;top:.8em;width:10px;height:
 /* ── contact (photo returns) ── */
 .contact{min-height:100svh;margin-top:clamp(90px,12vw,160px);display:flex;flex-direction:column;justify-content:space-between}
 .contact::after{content:"";position:absolute;inset:0;z-index:-1;background:
-  linear-gradient(to bottom,var(--bg) 0%,var(--bg) 22%,rgba(21,18,14,.6) 42%,rgba(21,18,14,.15) 62%,rgba(21,18,14,.15) 76%,rgba(12,10,7,.7) 100%)}
+  linear-gradient(to bottom,var(--bg) 0%,var(--bg) 22%,rgba(16,34,25,.6) 42%,rgba(16,34,25,.15) 62%,rgba(16,34,25,.15) 76%,rgba(9,22,15,.7) 100%)}
 .contact-in{text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px;padding:clamp(20px,4vw,40px) var(--gut) 0}
 .contact h2{font-size:clamp(3rem,8vw,6.6rem)}
 .contact h2 em{color:var(--accent)}
@@ -283,6 +294,480 @@ html{-webkit-tap-highlight-color:transparent}
   .next b{font-size:1.6rem}
 }
 
+/* ─────────────────────────────────────────────────────────────
+   Botanical re-skin: small-caps labels like an old book, and
+   engraved pompon chrysanthemums (img/pompon-*.svg) as ornaments.
+   ───────────────────────────────────────────────────────────── */
+.label,.nav a,.nav button,.more,.links a,.back,.btn-line{font-family:var(--sans);font-weight:500;font-size:16px;text-transform:none;font-variant-caps:all-small-caps;letter-spacing:.11em}
+.statement,.p-head .lede{font-family:var(--sans)}
+.hero p{font-family:var(--sans)}
+h3{font-weight:400}
+.brand{font-weight:500}
+.proj-txt p,.prose > p,ul.ln li{font-size:17px}
+@media (max-width:600px){body{font-size:18px}.proj-txt p,.prose > p,ul.ln li{font-size:18px}}
+.facts b{font-size:16px}
+.sec-head .orn-s{width:120px;opacity:.6;align-self:center}
+
+/* ── Off the clock ── */
+.otc-head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end}
+.otc-head .sprig{width:100%;max-width:360px;max-height:72vh;justify-self:center}
+@media (max-width:760px){.otc-head{grid-template-columns:1fr}.otc-head .sprig{max-width:220px;order:-1}}
+.viet{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:clamp(28px,5vw,72px);align-items:start}
+@media (max-width:820px){.viet{grid-template-columns:1fr}}
+.viet figure img{aspect-ratio:1092/1374}
+.dishes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,48px) clamp(16px,3vw,36px);margin-top:clamp(24px,3vw,36px)}
+.dish{display:flex;flex-direction:column;gap:8px}
+.dish img{width:100%;aspect-ratio:4/3;object-fit:contain;filter:none}
+.dish b{font:400 1.45rem/1.15 var(--viet);font-style:italic}
+.dish span{color:var(--ink-2);font-size:15px}
+@media (max-width:600px){.dish b{font-size:1.2rem}.dish span{font-size:14.5px}}
+
+.hobbies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,4vw,56px) clamp(18px,3vw,36px)}
+.hobby{display:flex;flex-direction:column;gap:10px}
+.hobby.wide{grid-column:span 2}
+.hobby h3{font-size:clamp(1.7rem,2.6vw,2.2rem);margin-top:6px}
+.hobby p{color:var(--ink-2)}
+@media (max-width:900px){.hobbies{grid-template-columns:1fr 1fr}.hobby.wide{grid-column:span 2}}
+@media (max-width:560px){.hobbies{grid-template-columns:1fr}.hobby.wide{grid-column:auto}}
+/* empty frame until the real photo/video goes in */
+.hobby .shot{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--bg-2)}
+.card-img{width:calc(100% + 2*clamp(20px,2.4vw,28px));max-width:none;margin:calc(-1*clamp(20px,2.4vw,28px)) calc(-1*clamp(20px,2.4vw,28px)) 0;aspect-ratio:5/4;object-fit:cover}
+.slot{aspect-ratio:4/5;border:1px solid var(--rule);background:var(--bg-2);display:grid;place-items:center;position:relative}
+.slot.v{aspect-ratio:16/9}
+.slot img{width:38%;opacity:.28}
+.slot .label{position:absolute;left:12px;bottom:10px}
+
+.favs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,28px);align-items:start}
+.favs .tall{grid-row:span 2}
+@media (max-width:900px){.favs{grid-template-columns:1fr 1fr}.favs .tall{grid-row:auto}}
+@media (max-width:560px){.favs{grid-template-columns:1fr}}
+.card{border:1px solid var(--rule);padding:clamp(20px,2.4vw,28px);display:flex;flex-direction:column;gap:14px;background:linear-gradient(var(--bg-2),var(--bg))}
+.card h3{font-size:1.9rem;display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid var(--rule);padding-bottom:10px}
+.card h3 .label{font-size:13px}
+.card ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.card li{display:flex;flex-direction:column;line-height:1.3}
+.card li i{font-style:italic;font-size:18px}
+.card li small{color:var(--ink-3);font-size:14.5px}
+.card p{color:var(--ink-2);font-size:15.5px;font-style:italic}
+
+/* ── Teardown viewer: tap an item, its parts slide apart ──
+   Drawings are built with Jakub Krehel's teardown skill (tools/teardown, MIT) from the models
+   in drawings/teardown/, and saved per part in img/teardown/<id>.json. */
+.td-open{cursor:pointer;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;display:flex;flex-direction:column;line-height:1.3}
+.td-open i::after{content:" +";font-style:normal;color:var(--accent);font-size:.85em}
+.td-open:hover i,.td-open:focus-visible i{color:var(--accent)}
+.td-btn{display:inline-flex;align-items:center;gap:10px;margin-top:8px;background:none;border:0;border-bottom:1px solid currentColor;color:var(--ink);cursor:pointer;padding:0 0 3px;align-self:flex-start}
+.td{position:fixed;inset:0;z-index:80;background:var(--bg);display:grid;grid-template-rows:auto 1fr auto;padding:clamp(14px,3vw,32px);gap:8px}
+.td[hidden]{display:none}
+.td header{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.td h3{font-size:clamp(1.5rem,3vw,2.2rem)}
+.td .x{background:none;border:1px solid var(--rule);color:var(--ink);width:44px;height:44px;border-radius:50%;font-size:22px;cursor:pointer;flex:none}
+.td .td-stage{position:relative;min-height:0;cursor:pointer;overflow:hidden;display:grid;place-items:center}
+.td svg{position:absolute;inset:0;width:100%;height:100%}
+.td footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:var(--ink-3);font-size:14.5px}
+.td footer p{margin:0;max-width:60ch;font-style:italic}
+.td .tog{background:none;border:1px solid var(--rule);color:var(--ink);padding:10px 16px;min-height:44px;font:500 15px/1 var(--serif);font-variant-caps:all-small-caps;letter-spacing:.11em;cursor:pointer}
+.td [data-line-role]{stroke:var(--ink);fill:none;stroke-linejoin:round}
+.td [data-line-role="outline"]{stroke-width:.5}
+.td [data-line-role="edge"]{stroke-width:.32}
+.td [data-line-role="detail"]{stroke-width:.2}
+.td [data-line-role="texture"]{stroke-width:.14;opacity:.8}
+.td [data-line-role="axis"]{stroke-width:.2;stroke-dasharray:6 1 1 1;opacity:.6}
+.td [data-fill]{fill:var(--bg)}
+.td [data-ink-fill]{fill:var(--ink)}
+.td text{font-family:var(--serif);font-size:3.4px;letter-spacing:.08em}
+.td .labels{opacity:0;transition:opacity .5s}
+.td.spread .labels{opacity:1}
+@media (max-width:700px){.td .labels{display:none}}
+
+/* ── Big type: headings scaled up to poster size ── */
+body{font-size:19px}
+.proj-txt p,.prose > p,ul.ln li{font-size:19px}
+/* name sits in the middle of the screen */
+.hero{justify-content:center}
+.hero-in{margin:0;width:100%;padding-inline:var(--gut);gap:clamp(10px,1.6vw,18px)}
+.hero h1{font:400 clamp(3.6rem,11vw,10.5rem)/.95 "Libre Caslon Display","Libre Caslon Condensed",Georgia,serif;letter-spacing:-.01em;text-transform:none;white-space:nowrap}
+.hero p{font-size:clamp(1.3rem,2.2vw,1.9rem)}
+.sec-head h2{font-size:clamp(3.6rem,11vw,10rem)}
+.p-head h1{font-size:clamp(4.2rem,15vw,14rem);line-height:.86}
+.contact h2{font-size:clamp(4rem,16vw,15rem)}
+.statement{font-size:clamp(2.2rem,4.6vw,4.2rem);line-height:1.08}
+.next b{font-size:clamp(2.6rem,6vw,5rem)}
+.proj-txt h3{font-size:clamp(2.6rem,5vw,4.4rem);line-height:.95}
+.hobby h3{font-size:clamp(2.2rem,3.6vw,3.2rem)}
+.card h3{font-size:2.4rem}
+.dish b{font-size:1.7rem}
+.brand{font-size:26px}
+@media (max-width:600px){body{font-size:18.5px}.hero h1{font-size:clamp(2.9rem,14.5vw,4.4rem)}}
+
+/* climbing poster: one-colour grade, giant title, micrographics */
+.hobby.feature{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(20px,4vw,56px);align-items:end}
+@media (max-width:760px){.hobby.feature{grid-template-columns:1fr}}
+.poster{position:relative;margin:0;aspect-ratio:4/5;overflow:hidden;background:#0B1A12;isolation:isolate}
+.poster > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}  /* green one-colour grade is baked into the file */
+.poster .ph-empty{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(70% 60% at 55% 45%,#24533B,#0B1A12)}
+.poster .grade{position:absolute;inset:0;pointer-events:none}
+.poster .grade::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,20,13,.55),transparent 35%,transparent 60%,rgba(8,20,13,.7))}
+.poster .micro{position:absolute;inset:0;width:100%;height:100%}
+.poster .ln *{fill:none;stroke:var(--ink);stroke-width:.7;opacity:.9}
+.poster .ln .dash{stroke-dasharray:2 3}
+.poster .ln .acc{stroke:var(--accent);stroke-width:1.1}
+.poster .ln .dot,.poster .bc rect{fill:var(--ink);stroke:none}
+.poster .ln text{fill:var(--ink);stroke:none;font:500 7px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;opacity:.75}
+.poster .tx text{fill:var(--ink);font:500 7.4px/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.08em;opacity:.9}
+.poster .tx .b{fill:var(--accent);font-weight:700}
+.poster .tx .d{opacity:.55}
+.poster .giant{position:absolute;left:5.5%;top:4%;display:flex;flex-wrap:wrap;align-items:flex-start;line-height:.78;color:var(--ink)}
+.poster .giant b{font:600 clamp(5.5rem,17vw,13.5rem)/.8 var(--serif);letter-spacing:-.03em}
+.poster .giant span{font:600 clamp(1.4rem,3.6vw,2.6rem)/1 var(--serif);margin:.4em 0 0 .12em;color:var(--accent)}
+.poster .giant small{flex-basis:100%;margin-top:.9em;color:var(--ink)}
+.feature-txt h3{font-size:clamp(3rem,7vw,6rem);margin-bottom:.25em}
+
+.td-pair{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.td-pair figure{margin:0}
+@media (max-width:760px){.td-pair{grid-template-columns:1fr}}
+.td-fig{display:block;width:100%;background:var(--bg-2);border:1px solid var(--rule);padding:clamp(10px,2vw,24px);cursor:pointer;color:inherit}
+.td-fig svg{width:100%;height:auto;display:block}
+.td-fig [data-line-role]{stroke:var(--ink);fill:none;stroke-linejoin:round}
+.td-fig [data-line-role="outline"]{stroke-width:.55}.td-fig [data-line-role="edge"]{stroke-width:.35}
+.td-fig [data-line-role="detail"]{stroke-width:.22}.td-fig [data-line-role="texture"]{stroke-width:.15}
+.td-fig [data-fill]{fill:var(--bg-2)}
+.td-fig::after{content:'Hover to take apart';display:block;margin-top:8px;font:500 14px/1 var(--sans);font-variant-caps:all-small-caps;letter-spacing:.11em;color:var(--ink-3)}
+@media (hover:none){.td-fig::after{content:'Tap to take apart'}}
+@media (prefers-reduced-motion:reduce){.td-fig [data-part]{transition:none}}.td-fig [data-ink-fill]{fill:var(--ink)}
+.td-fig text{font-family:var(--sans);font-size:5.4px;letter-spacing:.08em;fill:var(--ink)}
+.td-fig.td-mini text{font-size:6.6px;letter-spacing:.05em}
+.td-fig text .spec{fill:var(--ink-2);font-size:.9em}
+
+/* Off the clock: header sits higher */
+.otc-top{padding-top:clamp(84px,9vw,120px)}
+.otc-head{align-items:start}
+.otc-head .sprig{max-height:56vh}
+/* "Steven Pham is ___" with the last words sliding up */
+.is-line{font-size:clamp(2.6rem,7vw,6.4rem)!important;line-height:1.05!important}
+.rot{display:inline-block;height:1.05em;overflow:hidden;vertical-align:bottom;color:var(--accent)}
+.rot-in{display:flex;flex-direction:column;animation:rot 17.5s cubic-bezier(.7,0,.25,1) infinite}
+.rot-in span{height:1.05em;font-style:italic;white-space:nowrap}
+@keyframes rot{0%,11%{transform:translateY(0)}14.3%,25.3%{transform:translateY(-1.05em)}28.6%,39.6%{transform:translateY(-2.1em)}42.9%,53.9%{transform:translateY(-3.15em)}57.2%,68.2%{transform:translateY(-4.2em)}71.5%,82.5%{transform:translateY(-5.25em)}85.8%,96.8%{transform:translateY(-6.3em)}100%{transform:translateY(-7.35em)}}
+@media (prefers-reduced-motion:reduce){.rot-in{animation:none}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* favorites: one column each; hovering a column name slides its graphic down */
+.favs{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:clamp(16px,2vw,28px)!important;align-items:start}
+@media (max-width:1000px){.favs{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media (max-width:640px){.favs{grid-template-columns:1fr!important}}
+.fcol{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--ink);padding-top:12px}
+.fh{font-size:clamp(2rem,3vw,2.8rem)}
+.fhead{all:unset;cursor:pointer;transition:color .3s}
+.fhead:hover,.fhead:focus-visible,.fcol.open .fhead{color:var(--accent)}
+.fhead:focus-visible{outline:1px solid var(--accent);outline-offset:4px}
+.fgfx{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.65,0,.35,1)}
+.fgfx img{pointer-events:none;min-height:0;width:100%;object-fit:cover;aspect-ratio:3/2;transform:translateY(-24px);opacity:0;transition:transform .6s cubic-bezier(.65,0,.35,1),opacity .4s}
+.fcol.open .fgfx{grid-template-rows:1fr}
+.fcol.open .fgfx img{transform:none;opacity:1}
+.fgfx img[src$=".svg"]{object-fit:contain;background:none}
+.fcol ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.fcol li{display:flex;flex-direction:column;line-height:1.3}
+.fcol li i{font-style:italic;font-size:19px}
+.fcol li small{color:var(--ink-3);font-size:15px}
+.fcol p{color:var(--ink-2);font-size:16px;font-style:italic;margin:0}
+
+/* climbing: three line-art frames with free-body diagrams */
+.hobby.feature{display:block!important}
+.climb-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+@media (max-width:760px){.climb-row{grid-template-columns:1fr}}
+.cframe{margin:0;display:flex;flex-direction:column;gap:10px}
+.cimg{position:relative;aspect-ratio:4/5;border:1px solid var(--rule);overflow:hidden;background:var(--bg)}
+.cimg img,.cimg .fbd{position:absolute;inset:0;width:100%;height:100%}
+.fbd .vec{stroke:var(--accent);stroke-width:3.2;stroke-linecap:round}
+.fbd .vec.g{stroke:var(--ink)}
+.fbd marker path{fill:var(--accent)}
+.fbd .loa{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:3 6;opacity:.6}
+.fbd .pt{fill:var(--bg);stroke:var(--accent);stroke-width:2}
+.fbd .com{fill:var(--bg);stroke:var(--ink);stroke-width:2}.fbd .comq{fill:var(--ink)}
+.fbd .lab{fill:var(--ink);font:400 30px/1 var(--serif)}
+.fbd .lab .sub{font-size:19px}
+.fbd .eq{fill:var(--ink-3);font:500 15px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.08em}
+.cframe figcaption{display:flex;gap:12px;align-items:baseline;font-size:17px}
+.feature-txt{margin-top:clamp(16px,2vw,28px);max-width:62ch}
+.feature-txt .note{color:var(--ink-3);font-size:15.5px;font-style:italic}
+
+/* line-art hobby pictures */
+.hobby .shot.la{background:var(--bg);border:1px solid var(--rule);object-fit:contain}
+.fgfx img[src^="img/la-"]{object-fit:contain;background:none}
+/* gear and cars: hover an item and its exploded drawing slides open beneath it */
+.tditem{cursor:default}
+.tdname{display:flex;flex-direction:column}
+.ftd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.65,0,.35,1)}
+.ftd > .td-fig{min-height:0;overflow:hidden;padding:0;border:0;background:none}
+.tditem.open .ftd{grid-template-rows:1fr}
+.tditem.open .tdname i{color:var(--accent)}
+.td-mini::after{display:none}
+.td-mini text{font-size:7px}
+.td-mini [data-fill]{fill:var(--bg)}
+.hifi-td{margin:clamp(24px,4vw,48px) 0 0;max-width:820px}
+.hifi-td figcaption{display:flex;gap:12px;margin-top:10px;color:var(--ink-2);font-size:16px}
+
+/* Off the clock top: title, "Steven Pham is ___", then Media and Tech columns */
+.otc-top{padding-top:clamp(76px,7vw,104px)}
+.otc-head{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:'title is' 'cols cols';column-gap:clamp(20px,4vw,56px);align-items:start}
+.otc-head > .p-head{grid-area:title}
+.otc-head > .rv:has(.is-line){grid-area:is;justify-self:end;text-align:right;padding-top:clamp(28px,3vw,40px)}
+.otc-head > .favs{grid-area:cols}
+@media (max-width:760px){.otc-head{grid-template-columns:1fr;grid-template-areas:'title' 'is' 'cols'}.otc-head > .rv:has(.is-line){justify-self:start;text-align:left;padding-top:0}}
+.otc-head .p-head{margin-bottom:clamp(10px,2vw,24px)}
+.otc-head .p-head h1{font-size:clamp(3.4rem,9vw,8rem);line-height:.95}
+.otc-head .p-head h1 em{white-space:nowrap}
+.otc-head .is-line{margin:0 0 clamp(24px,4vw,48px);font-size:clamp(2rem,3.8vw,3.8rem)!important;line-height:1.2!important}
+.otc-head .rot{display:block;width:100%}
+.rot{display:inline-block;height:1.2em;line-height:1.2;overflow:hidden;vertical-align:top;color:var(--accent);padding-right:.08em;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.rot-in span{height:1.2em;line-height:1.2;display:block}
+@keyframes rot{0%,11%{transform:translateY(0)}14.3%,25.3%{transform:translateY(-1.2em)}28.6%,39.6%{transform:translateY(-2.4em)}42.9%,53.9%{transform:translateY(-3.6em)}57.2%,68.2%{transform:translateY(-4.8em)}71.5%,82.5%{transform:translateY(-6em)}85.8%,96.8%{transform:translateY(-7.2em)}100%{transform:translateY(-8.4em)}}
+.favs.favs-top{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)!important;gap:clamp(24px,4vw,64px)!important}
+@media (max-width:760px){.favs.favs-top{grid-template-columns:1fr!important}}
+/* Media: tabs on the left, the hovered tab's list slides out beside them */
+.tabs{position:relative;min-height:470px;--tw:clamp(140px,14vw,190px)}
+.tab{width:var(--tw);padding:6px 0;outline:none;cursor:default}
+.tname{font:400 clamp(2rem,3.2vw,3rem)/1.1 var(--serif);transition:color .3s,padding .3s;display:block}
+.tab:hover .tname,.tab:focus-visible .tname,.tab.on .tname{color:var(--accent);padding-left:.3em}
+.fly{position:absolute;top:0;left:calc(var(--tw) + 8px);right:0;display:flex;flex-direction:column;gap:12px;
+  padding-left:clamp(14px,2vw,28px);border-left:1px solid var(--rule);
+  opacity:0;transform:translateX(-18px);pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.tab.on .fly{opacity:1;transform:none;pointer-events:auto}
+.fly img{width:min(240px,100%);height:auto}
+.fly ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.fly li{display:flex;flex-direction:column;line-height:1.3}
+.fly li i{font-style:italic;font-size:19px}.fly li small{color:var(--ink-3);font-size:15px}
+.fly p{color:var(--ink-2);font-style:italic;font-size:16px;margin:0}
+@media (max-width:560px){.tabs{min-height:0}.tab{width:auto}.fly{position:static;max-height:0;overflow:hidden;border:0;padding:0;transform:none;transition:max-height .45s,opacity .3s}.tab.on .fly{max-height:900px;margin:8px 0 16px}}
+
+/* Tech: hovering an item pops its drawing out to the left, then it comes apart */
+.tech ul{position:relative}
+.tditem{position:relative}
+.tditem .tdname i{transition:color .3s,padding .3s}
+.tditem.on .tdname i{color:var(--accent);padding-left:.25em}
+.tfly{position:absolute;top:-8px;right:calc(100% + clamp(16px,2vw,28px));width:clamp(300px,33vw,500px);z-index:5;
+  background:var(--bg);padding-right:clamp(14px,2vw,28px);border-right:1px solid var(--rule);
+  opacity:0;transform:translateX(18px);pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.tditem.on .tfly{opacity:1;transform:none}
+.tfly .td-fig{padding:0;border:0;background:none}
+@media (max-width:760px){.tfly{position:static;width:auto;max-height:0;overflow:hidden;border:0;padding:0;transform:none;transition:max-height .45s,opacity .3s}.tditem.on .tfly{max-height:700px;margin:8px 0 14px}}
+
+/* layered exploded drawings: each part is its own composited layer */
+.td-fig .layers{position:relative;width:100%}
+.td-fig .layer{position:absolute;inset:0;width:100%;height:100%;overflow:visible;
+  transform:translate3d(0,0,0);transition:transform 1.4s cubic-bezier(.65,0,.35,1);will-change:transform}
+.td-fig.open .layer{transform:translate3d(calc(var(--dx) * var(--k)),calc(var(--dy) * var(--k)),0)}
+.td-fig .layer.labels{z-index:99;transform:none;opacity:0;transition:opacity .45s}
+.td-fig.open .layer.labels{opacity:1;transition-delay:1.15s}
+@media (prefers-reduced-motion:reduce){.td-fig .layer{transition:none}}
+/* Tech column justified to the right */
+.tech{align-items:flex-end;text-align:right}
+.tech .tdname{align-items:flex-end}
+.tditem.on .tdname i{padding-left:0;padding-right:.25em}
+.tfly{text-align:left}
+
+/* Off the clock: symmetric header and a 2 x 2 grid of columns */
+.otc-head{align-items:end!important}
+.otc-head > .rv:has(.is-line){padding-top:0!important;align-self:end}
+.otc-head .is-line{margin:0!important}
+.otc-head .p-head{margin:0!important;display:flex;flex-direction:column;gap:10px}
+.otc-head .p-head h1{line-height:.92}
+.otc-head > .favs{margin-top:clamp(28px,4vw,48px)}
+.favs.favs-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;row-gap:clamp(48px,6vw,80px)!important}
+/* dishes: like Tech, right-aligned, picture pops out to the left */
+.dish-col .vi{font-family:var(--viet)}
+.dish-i .tfly img{width:100%;height:auto;display:block}
+.dish-i .tfly{width:clamp(280px,30vw,460px)}
+/* hobbies flyouts */
+.hob .fly .la{width:min(300px,100%);height:auto;border:1px solid var(--rule);background:var(--bg)}
+.hob .fly .slot{width:min(300px,100%)}
+.climb-row.mini .cframe figcaption{font-size:14px;gap:6px}
+.hob .fly .note{font-size:14px;color:var(--ink-3)}
+.hob .tabs{min-height:520px;--tw:clamp(190px,17vw,250px)}
+.tabs{min-height:400px}
+.fly img{width:min(200px,100%)}
+/* climbing frames play one after another in the pop-out */
+.climb-row.mini{display:grid;grid-template-columns:1fr;width:min(300px,100%)}
+/* each frame: the real video still first, then it fades into the line work; three frames in turn */
+.climb-row.mini .cframe{grid-area:1/1;opacity:0}
+.tab.on .climb-row.mini .cframe{animation:cyc 9s infinite}
+.tab.on .climb-row.mini .cframe:nth-child(2){animation-delay:3s}.tab.on .climb-row.mini .cframe:nth-child(3){animation-delay:6s}
+@keyframes cyc{0%{opacity:0}3%,31%{opacity:1}34%,100%{opacity:0}}
+.cimg .ph{object-fit:cover}
+.fly .cimg img{width:100%;height:100%}
+.tab.on .climb-row.mini .ph{animation:phOut 9s infinite}.tab.on .climb-row.mini .ln,.tab.on .climb-row.mini .fbd{animation:lnIn 9s infinite}
+.tab.on .climb-row.mini .cframe:nth-child(2) :is(.ph,.ln,.fbd){animation-delay:3s}.tab.on .climb-row.mini .cframe:nth-child(3) :is(.ph,.ln,.fbd){animation-delay:6s}
+@keyframes phOut{0%,6%{opacity:1}12%,100%{opacity:0}}
+@keyframes lnIn{0%,6%{opacity:0}12%,100%{opacity:1}}
+/* guitar and keyboards: photo first, then the line drawing */
+.pl{position:relative;width:min(300px,100%);aspect-ratio:4/5}
+.pl img{position:absolute;inset:0;width:100%!important;height:100%;object-fit:cover}
+.pl .ln{opacity:0}
+.tab.on .pl .ph{animation:phOut1 1.25s forwards}.tab.on .pl .ln{animation:lnIn1 1.25s forwards}
+@keyframes phOut1{0%,40%{opacity:1}88%,100%{opacity:0}}
+@keyframes lnIn1{0%,40%{opacity:0}88%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.pl .ph,.cimg .ph{display:none}.pl .ln{opacity:1}}
+@media (prefers-reduced-motion:reduce){.climb-row.mini .cframe{animation:none}.climb-row.mini .cframe:first-child{opacity:1}}
+@media (max-width:760px){.hob .tabs{min-height:0}.dish-i .tfly{width:auto}}
+
+/* Off the clock: four equal columns, each centred under its rule. Hovering an item opens a pop-out
+   beside its column; the columns on that side slide over to make room. */
+@media (min-width:640px){
+  .favs.favs-top{--cg:clamp(20px,2.6vw,40px);grid-template-columns:repeat(4,minmax(0,1fr))!important;column-gap:var(--cg)!important}
+  .favs-top>.fcol{position:relative;align-items:center;text-align:center;transition:transform .65s cubic-bezier(.65,0,.35,1),opacity .5s}
+  .favs-top .fh{font-size:clamp(1.15rem,2.1vw,2.3rem);white-space:nowrap}
+  .favs-top .label{font-size:clamp(9px,.85vw,12px)}
+  .favs-top .tabs,.favs-top .tech ul{position:relative;align-self:stretch;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:clamp(380px,40vw,560px)}
+  .favs-top .tab,.favs-top .tditem{position:static;width:auto;padding:0}
+  .favs-top .tname,.favs-top .tdname{display:flex;flex-direction:column;align-items:center;font:inherit;line-height:1.3;padding:0!important}
+  .favs-top .tname i,.favs-top .tdname i{font-style:italic;font-size:clamp(14px,1.35vw,19px);padding:0!important;transition:color .3s}
+  .favs-top .tname small,.favs-top .tdname small{color:var(--ink-3);font-size:clamp(11px,1.05vw,15px);max-width:18ch}
+  .favs-top .tab.on .tname i,.favs-top .tab:hover .tname i,.favs-top .tditem.on .tdname i{color:var(--accent)}
+  .favs-top .fly,.favs-top .tfly{position:absolute;top:0;left:auto;right:auto;width:var(--pw,360px);z-index:5;
+    text-align:left;margin:0;padding:0;border:0;background:none;max-height:none;overflow:visible;
+    opacity:0;pointer-events:none;transition:opacity .45s .32s,transform .7s .26s cubic-bezier(.2,.8,.2,1)}
+  .favs-top [data-dir=r] .fly,.favs-top [data-dir=r] .tfly{left:calc(100% + var(--cg));transform:translateX(-16px)}
+  .favs-top [data-dir=l] .fly,.favs-top [data-dir=l] .tfly{right:calc(100% + var(--cg));transform:translateX(16px)}
+  .favs-top .tab.on .fly,.favs-top .tditem.on .tfly{opacity:1;transform:none;pointer-events:auto}
+  /* invisible bridge over the gap so the pointer can travel into a pop-out */
+  .favs-top .fly::before,.favs-top .tfly::before{content:"";position:absolute;top:0;bottom:0;width:calc(var(--cg) + 2px)}
+  .favs-top [data-dir=r] .fly::before,.favs-top [data-dir=r] .tfly::before{right:100%}
+  .favs-top [data-dir=l] .fly::before,.favs-top [data-dir=l] .tfly::before{left:100%}
+  .favs-top .fly .la,.favs-top .fly .pl,.favs-top .fly .slot,.favs-top .climb-row.mini{width:min(300px,100%)}
+  .favs-top .fly li i{font-size:clamp(14px,1.35vw,19px)}.favs-top .fly p{font-size:clamp(13px,1.15vw,16px)}
+}
+.dishes{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.dish{margin:0;display:flex;flex-direction:column;gap:6px}
+.dish img{width:100%!important;height:auto;aspect-ratio:4/3;object-fit:contain;display:block}
+.dish figcaption{display:flex;flex-direction:column;gap:2px;line-height:1.25;margin-top:0!important}
+.dish i{font-family:var(--viet);font-style:italic;font-size:clamp(14px,1.3vw,18px)}
+.dish small{color:var(--ink-3);font-size:clamp(11px,1vw,14px)}
+.fly img.view{width:100%!important;height:auto;aspect-ratio:4/5;object-fit:cover;display:block}
+@media (max-width:639px){
+  .favs-top .tab{width:auto}
+  .favs-top .tname{display:flex;flex-direction:column;font:inherit}
+  .favs-top .tname i{font-size:19px}.favs-top .tname small{color:var(--ink-3);font-size:15px}
+  .favs-top .fly{position:static;width:auto;max-height:0;overflow:hidden;border:0;padding:0;transform:none;transition:max-height .45s,opacity .3s}
+  .favs-top .tab.on .fly{max-height:1400px;margin:8px 0 16px}
+}
+
+/* Off the clock: bigger "Steven Pham is", grainy gradient title */
+.otc-head .is-line{font-size:clamp(2.6rem,5.2vw,5.4rem)!important;line-height:1.1!important}
+.otc-head .rot,.otc-head .rot-in span{height:1.1em;line-height:1.1}
+.otc-head .rot-in{animation-name:rot11}
+@keyframes rot11{0%,11%{transform:translateY(0)}14.3%,25.3%{transform:translateY(-1.1em)}28.6%,39.6%{transform:translateY(-2.2em)}42.9%,53.9%{transform:translateY(-3.3em)}57.2%,68.2%{transform:translateY(-4.4em)}71.5%,82.5%{transform:translateY(-5.5em)}85.8%,96.8%{transform:translateY(-6.6em)}100%{transform:translateY(-7.7em)}}
+.otc-head .p-head h1,.otc-head .p-head h1 em{
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .06 0 0 0 0 .13 0 0 0 0 .1 0 0 0 3.2 -1.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .98 0 0 0 0 .9 0 0 0 3 -1.7'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E"),
+    linear-gradient(115deg,#F3EBDA 8%,#D6DCAC 40%,#AFC77A 72%,#AFC77A 100%);
+  background-attachment:scroll;background-size:220px 220px,180px 180px,100% 100%;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.otc-head .p-head h1 em{background:none;-webkit-text-fill-color:transparent}
+
+/* one centred hint above the columns */
+.otc-head{grid-template-areas:'title is' 'hint hint' 'cols cols'!important;row-gap:0!important}
+.otc-head > .favs-hint{grid-area:hint;justify-self:center;text-align:center;margin:clamp(40px,5vw,72px) 0 clamp(16px,1.8vw,24px);
+  font-family:var(--sans);font-size:clamp(14px,1.1vw,16px);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.otc-head > .favs.favs-top{margin-top:0!important}
+@media (max-width:760px){.otc-head{grid-template-areas:'title' 'is' 'hint' 'cols'!important}}
+@media (hover:none){.otc-head > .favs-hint{display:none}}
+
+/* each column's text sits in the middle track; animating the side tracks slides it left / right */
+@media (min-width:640px){
+  .favs.favs-top{transition:none}
+  .favs-top>.fcol{display:grid!important;grid-template-columns:1fr max-content 1fr;align-content:start;row-gap:12px;column-gap:0;
+    position:relative;border-top:0!important;transform:none!important;opacity:1!important;transition:none}
+  .favs-top .rule{position:absolute;grid-column:1/-1;left:0;right:0;top:0;height:1px;background:var(--ink);transform-origin:0 0;transition:background-color .4s;will-change:transform}
+  .favs-top .act .rule{background:var(--accent)}
+  .favs-top .fh,.favs-top .tname i,.favs-top .tname small,.favs-top .tdname i,.favs-top .tdname small{will-change:transform;backface-visibility:hidden}
+  .favs-top .tname small,.favs-top .tdname small{white-space:nowrap;max-width:none!important}
+  .favs-top>.fcol>*{grid-column:2}
+  .favs-top>.fcol.al-l{grid-template-columns:0fr max-content 1fr;text-align:left}
+  .favs-top>.fcol.al-r{grid-template-columns:1fr max-content 0fr;text-align:right}
+  .favs-top .tabs,.favs-top .tech ul{align-self:auto;width:max-content;max-width:none}
+  .favs-top .al-l .tabs,.favs-top .al-l ul,.favs-top .al-l .tname,.favs-top .al-l .tdname{align-items:flex-start}
+  .favs-top .al-r .tabs,.favs-top .al-r ul,.favs-top .al-r .tname,.favs-top .al-r .tdname{align-items:flex-end}
+  .favs-top .fly,.favs-top .tfly{text-align:left}
+  
+}
+
+/* Views: a lotus-pond clip on top, three photos below */
+.views{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.views video,.views img{width:100%!important;height:100%;object-fit:cover;display:block;background:var(--bg-2)}
+.views .v-wide{grid-column:1/-1;aspect-ratio:16/9;height:auto}
+.views .v-tall{grid-row:span 2}
+.views img:not(.v-tall){aspect-ratio:4/3;height:auto}
+
+/* ── spacing pass ── */
+/* project titles: room for descenders before the intro paragraph */
+.p-head h1{padding-bottom:.12em}
+.otc-head .p-head h1{padding-bottom:0}
+/* a section heading already draws a rule, so the diagram under it doesn't need another */
+.sec-head + .diagram{border-top:0;padding-top:0}
+/* project rows: picture and text share a centre line */
+.proj{align-items:center}
+.proj-txt{padding-bottom:0}
+@media (max-width:639px){
+  .favs-top .tabs,.favs-top .tech ul,.favs-top .hob .tabs{min-height:0!important}
+  .favs-top .tech{align-items:flex-start;text-align:left}
+  .favs-top .tech .tdname{align-items:flex-start}
+  .favs-top .tditem.on .tdname i{padding-right:0}
+  .favs.favs-top{row-gap:40px!important}
+}
+
+/* the two enclosure figures: same box height, drawings centred inside */
+@media (min-width:761px){
+  .td-pair{align-items:stretch}
+  .td-pair figure{display:flex;flex-direction:column}
+  .td-pair .td-fig{flex:1;display:flex;flex-direction:column}
+  .td-pair .td-fig .layers{margin-block:auto}
+  .td-pair figcaption{min-height:3.4em}
+}
+
+/* project pages: title, intro, facts and role on the left; the main figure on the right */
+.proj-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start;margin-top:clamp(20px,3vw,40px)}
+.proj-l{display:flex;flex-direction:column;gap:clamp(28px,3.4vw,44px);min-width:0}
+.proj-l .p-head{margin-top:0}
+.proj-hero .p-head h1{font-size:clamp(3.4rem,7.2vw,7.4rem);line-height:.9}
+.proj-l .spec{grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+.proj-role{margin:0}
+.proj-r{margin:0;position:sticky;top:96px}
+.proj-r .td-fig{display:flex;flex-direction:column}
+.proj-r .p-fig{margin:0;border:1px solid var(--rule);padding:clamp(16px,2vw,28px)}
+.proj-r figcaption,.proj-gal figcaption{margin-top:12px}
+@media (max-width:900px){.proj-hero{grid-template-columns:1fr}.proj-r{position:static}}
+/* photos outlined in green; whatever follows the photos sits close under them */
+.proj-gal img{border:1px solid var(--accent)}
+.proj-gal{padding-top:clamp(36px,4vw,56px)!important}
+.proj-gal + section.block{padding-top:clamp(40px,5vw,64px)}
+.gallery.two-up{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:640px){.gallery.two-up{grid-template-columns:1fr}}
+.proj-gal .fig-box{background:var(--bg-2);border:1px solid var(--rule)!important;padding:clamp(12px,2vw,24px);aspect-ratio:3/4;object-fit:contain}
+.tl.tl-next i{border-color:var(--ink-3);background:transparent}.tl.tl-next .label{color:var(--ink-3)}
+
+
+/* home: a long, eased fade from the garden photo into the page green; work sits closer to the intro */
+.hero::after{background:
+  radial-gradient(42% 38% at 50% 34%,rgba(9,22,15,.5),transparent 100%),
+  linear-gradient(to bottom,rgba(9,22,15,.3) 0%,transparent 24%,transparent 38%,
+    rgba(16,34,25,.08) 46%,rgba(16,34,25,.2) 54%,rgba(16,34,25,.36) 62%,rgba(16,34,25,.54) 70%,
+    rgba(16,34,25,.72) 78%,rgba(16,34,25,.87) 86%,rgba(16,34,25,.96) 93%,var(--bg) 100%)!important}
+.intro{padding-bottom:clamp(24px,3vw,48px)!important}
+#work{padding-top:clamp(40px,5vw,72px)!important}
+
+.favs-top>.fcol>.rule{grid-column:1/-1;grid-row:1;left:0;right:0;width:auto;top:-12px}
+/* Vietnam pop-outs start level with the column's rule, so the dishes sit higher */
+@media (min-width:640px){.favs-top .viet .fly{top:calc(-1.1 * clamp(1.15rem,2.1vw,2.3rem) - 24px)}}
+/* the hint: bigger, lit by slowly drifting shades of green */
+.otc-head > .favs-hint{font-size:clamp(17px,1.55vw,22px)!important;letter-spacing:.16em;
+  background:linear-gradient(100deg,#6F9A5E 0%,#AFC77A 18%,#E3EBC0 32%,#AFC77A 46%,#5E8B57 62%,#C9D99A 78%,#6F9A5E 100%);
+  background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  animation:hintflow 9s ease-in-out infinite alternate}
+@keyframes hintflow{from{background-position:0% 50%}to{background-position:100% 50%}}
+@media (prefers-reduced-motion:reduce){.otc-head > .favs-hint{animation:none}}
+
+.favs-top .fh{font-weight:700}
 /* reveal */
 .rv{opacity:0;transform:translate3d(0,16px,0);transition:opacity .5s cubic-bezier(.2,.8,.2,1),transform .5s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0s) * .5)}
 .rv.in{opacity:1;transform:none}
@@ -318,6 +803,7 @@ html{-webkit-tap-highlight-color:transparent}
     <nav class="nav" aria-label="Main">
       <button data-scroll="work">Work</button>
       <button data-scroll="experience" class="hide-s">Experience</button>
+      <button data-go="off-the-clock">Off the clock</button>
       <button data-scroll="contact">Contact</button>
       <!-- résumé hidden until PDF is added: <a href="Steven_Pham_Resume.pdf" target="_blank" rel="noopener">Résumé</a> -->
     </nav>
@@ -390,19 +876,19 @@ html{-webkit-tap-highlight-color:transparent}
           <div class="proj-img">
             <svg viewBox="0 0 400 300" aria-label="QuickJot pipeline sketch" role="img">
               <g transform="translate(30 70)">
-                <rect class="s-box hot" x="0" y="40" width="90" height="80"/><text class="s-tc" x="12" y="62">IN</text><text class="s-tb" x="12" y="100">Voice</text>
-                <path class="s-sig" d="M90 80 H135"/>
-                <rect class="s-box" x="135" y="40" width="90" height="80"/><text class="s-tc" x="147" y="62">ASR</text><text class="s-tb" x="147" y="100">Whisper</text>
-                <path class="s-sig" d="M225 80 H270"/>
-                <rect class="s-box" x="270" y="40" width="70" height="80"/><text class="s-tc" x="282" y="62">LLM</text><text class="s-tb" x="282" y="100">Link</text>
-                <path class="s-wire" d="M305 120 V160 H45 V120" stroke-dasharray="2 4"/><text class="s-ts" x="110" y="178">relates to past entries</text>
+                <rect class="s-box hot" x="-10" y="40" width="90" height="80"/><text class="s-tc" x="35" y="62" text-anchor="middle">IN</text><text class="s-tb" x="35" y="100" text-anchor="middle">Voice</text>
+                <path class="s-sig" d="M80 80 H112"/>
+                <rect class="s-box" x="112" y="40" width="124" height="80"/><text class="s-tc" x="174" y="62" text-anchor="middle">SPEECH</text><text class="s-tb" x="174" y="100" text-anchor="middle">On-Device</text>
+                <path class="s-sig" d="M236 80 H268"/>
+                <rect class="s-box" x="268" y="40" width="80" height="80"/><text class="s-tc" x="308" y="62" text-anchor="middle">AI</text><text class="s-tb" x="308" y="100" text-anchor="middle">Link</text>
+                <path class="s-wire" d="M308 120 V160 H35 V120" stroke-dasharray="2 4"/><text class="s-ts" x="171" y="178" text-anchor="middle">relates to past entries</text>
               </g>
             </svg>
           </div>
           <div class="proj-txt">
             <span class="num">03</span>
             <h3>QuickJot</h3>
-            <p>A voice-journaling web app I co-founded through the UB Forge Fellowship. Speak, and it connects your thoughts.</p>
+            <p>A voice-journaling app for iOS and the web that I co-founded through UB Forge. Speak, and it connects your thoughts.</p>
             <div class="proj-meta"><span class="label">2026</span><span class="label">In progress</span></div>
             <span class="more">View</span>
           </div>
@@ -416,13 +902,14 @@ html{-webkit-tap-highlight-color:transparent}
       <div class="sec-head rv"><h2><em>Experience</em></h2><span class="label">Most recent first</span></div>
       <div class="xp">
         <div class="xp-row rv">
-          <div class="xp-when"><span class="label">Fall 2026 – Present</span></div>
+          <div class="xp-when"><span class="label">Sept 2026 – Present</span></div>
           <div class="xp-body">
-            <h3>Forge Fellow</h3>
+            <h3>Director of Growth &amp; Community</h3>
             <span class="org">UB Forge</span>
             <ul class="ln">
-              <li>Selected through a competitive application and interview for UB Forge's cohort of student builders and founders.</li>
-              <li>Co-founded QuickJot and lead its development: product design, interface, audio input, and speech-to-text.</li>
+              <li>Joined the Forge Fellowship through a competitive application and interview, then was elected to lead outreach and community-building for its network of student engineers and founders.</li>
+              <li>Co-founded QuickJot and led it from concept to a working app on iOS and the web: product design, interface, audio input, and the speech-to-text and AI pipeline.</li>
+              <li>Pitched QuickJot to investors at 43North and presented progress at weekly check-ins and demo days.</li>
             </ul>
           </div>
         </div>
@@ -463,55 +950,37 @@ html{-webkit-tap-highlight-color:transparent}
 <div data-view="hifi-player" hidden>
   <div class="wrap p-top">
     <button class="back" data-go="home">← All work</button>
-    <div class="p-head">
-      <span class="label rv">02 · Individual project · 2026</span>
-      <h1 class="rv" style="--d:.1s">Portable Hi&#8209;Fi <em>Audio Player</em></h1>
-      <p class="lede rv" style="--d:.2s">A dedicated, offline music player. iPod-sized, one knob that turns and clicks, and audio quality a phone can't match.</p>
-      <a class="btn-line rv" style="--d:.3s" href="https://github.com/spham2mail-star/arduinoesp32mp3player/tree/main" target="_blank" rel="noopener">Code on GitHub ↗</a>
-    </div>
-    <div class="spec rv">
-      <div><span class="label">Role</span><b>Lead product / design engineer</b></div>
-      <div><span class="label">Started</span><b>Summer 2026</b></div>
-      <div><span class="label">Status</span><b>Custom PCB in design</b></div>
-      <div><span class="label">Stack</span><b>ESP32 · I²S · KiCad</b></div>
-    </div>
-    <div class="p-fig cut rv"><img src="img/hifi-mockup.svg" alt="Mockup of the hi-fi player: a cream iPod-style body with an e-ink screen and an ANO directional scroll wheel" width="480" height="360"></div>
-
-    <section class="block">
-      <div class="two">
-        <div class="prose rv">
-          <h3>Why build it</h3>
-          <p>I wanted a high-fidelity way to listen away from my phone. Affordable, customizable hi-fi players are hard to find, so I'm designing one from scratch.</p>
-          <h3 style="margin-top:20px">What I built</h3>
+    <div class="proj-hero">
+      <div class="proj-l">
+        <div class="p-head">
+          <span class="label rv">02 · Individual project · 2026</span>
+          <h1 class="rv" style="--d:.1s">Portable Hi&#8209;Fi <em>Audio Player</em></h1>
+          <p class="lede rv" style="--d:.2s">A dedicated, offline music player. iPod-sized, one knob that turns and clicks, and audio quality a phone can't match.</p>
+          <a class="btn-line rv" style="--d:.3s" href="https://github.com/spham2mail-star/arduinoesp32mp3player/tree/main" target="_blank" rel="noopener">Code on GitHub ↗</a>
+        </div>
+        <div class="spec rv">
+          <div><span class="label">Role</span><b>Designer and builder</b></div>
+          <div><span class="label">Started</span><b>Summer 2026</b></div>
+          <div><span class="label">Status</span><b>Prototype working, PCB next</b></div>
+          <div><span class="label">Stack</span><b>ESP32 · C++ · I²S · KiCad · SOLIDWORKS</b></div>
+        </div>
+        <div class="prose proj-role rv">
+          <h3>What I built</h3>
           <ul class="ln">
-            <li>A perfboard prototype: ESP32, PCM5102 I²S DAC, MAX98357A amp, microSD, LCD, rotary knob, and USB-C charging.</li>
-            <li>C++ firmware for I²S streaming, SD parsing, and LCD menus.</li>
+            <li>A perfboard prototype: an ESP32 driving a PCM5102 I²S DAC and MAX98357A amp, with microSD, an LCD, rotary-knob controls, and USB-C charging through a TP4056 charger and boost converter.</li>
+            <li>C++ firmware for I²S audio streaming, SD file-system parsing, and LCD menus with play/pause, skip, and volume.</li>
+            <li>Debugged tracks that cut off early or played out of order in the SD playback queue.</li>
           </ul>
         </div>
-        <div class="prose rv" style="--d:.1s">
-          <h3>Build log</h3>
-          <div class="timeline">
-            <div class="tl done"><i></i><span>Breadboard prototype</span><span class="label">Done</span></div>
-            <div class="tl done"><i></i><span>Perfboard with LCD, knob, USB-C</span><span class="label">Done</span></div>
-            <div class="tl done"><i></i><span>Firmware: streaming, SD, menus</span><span class="label">Done</span></div>
-            <div class="tl wip"><i></i><span>Custom KiCad PCB</span><span class="label">Now</span></div>
-            <div class="tl wip"><i></i><span>Enclosure, single front knob</span><span class="label">Now</span></div>
-          </div>
-        </div>
       </div>
-    </section>
-
-    <section class="block">
-      <figure class="rv" style="max-width:520px">
-        <img src="img/mp3-parts.jpg" alt="Prototype parts: ESP32 dev board, SD card module, LiPo battery, perfboard, and breadboard kit" style="aspect-ratio:3/4" loading="lazy">
-        <figcaption><span class="label">Fig. 1</span><span>Prototype parts: ESP32 board, microSD module, LiPo battery, and perfboard.</span></figcaption>
-      </figure>
-    </section>
+      <figure class="proj-r rv"><div class="td-fig" tabindex="0" data-teardown-static="hifi" role="img" aria-label="Hi-fi player, next revision. Hover to take it apart."></div>
+        <figcaption><span class="label">Fig. 1</span><span>Next revision: shell, battery, main PCB, ANO wheel encoder, e-ink display, faceplate and click wheel.</span></figcaption></figure>
+    </div>
 
     <section class="block">
       <div class="sec-head rv"><h2>Signal <em>path</em></h2><span class="label">Prototype rev</span></div>
       <div class="diagram rv">
-        <svg viewBox="0 0 900 340" role="img" aria-label="Block diagram: microSD and rotary knob feed the ESP32, which drives the LCD and sends I2S audio to the DAC and amplifier. USB-C charges the battery which powers the system.">
+        <svg viewBox="0 0 900 340" role="img" aria-label="Block diagram: microSD and rotary knob feed the ESP32, which drives the LCD and sends I2S audio to the DAC and amplifier. USB-C charges the LiPo through a TP4056 charger and boost converter.">
           <rect class="s-box" x="30" y="40" width="140" height="70"/><text class="s-tc" x="44" y="60">J1</text><text class="s-tb" x="44" y="88">microSD</text><text class="s-ts" x="44" y="102">FAT file system</text>
           <rect class="s-box" x="30" y="150" width="140" height="70"/><text class="s-tc" x="44" y="170">SW1</text><text class="s-tb" x="44" y="198">Rotary knob</text><text class="s-ts" x="44" y="212">turn + click</text>
           <rect class="s-box hot" x="280" y="60" width="180" height="150"/><text class="s-tc" x="296" y="82">U1</text><text class="s-tb" x="296" y="122" style="font-size:30px">ESP32</text><text class="s-ts" x="296" y="142">C++ firmware</text><text class="s-ts" x="296" y="158">menus · playback · volume</text>
@@ -519,7 +988,7 @@ html{-webkit-tap-highlight-color:transparent}
           <rect class="s-box" x="560" y="60" width="140" height="70"/><text class="s-tc" x="574" y="80">U2</text><text class="s-tb" x="574" y="108">PCM5102 DAC</text><text class="s-ts" x="574" y="122">I²S → analog</text>
           <rect class="s-box" x="560" y="160" width="140" height="70"/><text class="s-tc" x="574" y="180">U3</text><text class="s-tb" x="574" y="208">MAX98357A</text><text class="s-ts" x="574" y="222">amplifier</text>
           <rect class="s-box" x="780" y="95" width="90" height="70"/><text class="s-tc" x="794" y="115">J2</text><text class="s-tb" x="794" y="143">Audio out</text>
-          <rect class="s-box" x="560" y="260" width="140" height="56"/><text class="s-tc" x="574" y="280">J3 / BT1</text><text class="s-tb" x="574" y="304">USB-C + LiPo</text>
+          <rect class="s-box" x="560" y="260" width="140" height="56"/><text class="s-tc" x="574" y="280">J3 · U4 · BT1</text><text class="s-tb" x="574" y="304">USB-C · TP4056</text>
           <path class="s-wire" d="M170 75 H280"/><text class="s-ts" x="186" y="68">SPI</text>
           <path class="s-wire" d="M170 185 H220 V170 H280"/><text class="s-ts" x="186" y="178">GPIO</text>
           <path class="s-wire" d="M370 210 V250"/>
@@ -530,6 +999,35 @@ html{-webkit-tap-highlight-color:transparent}
           <circle class="s-dot" cx="740" cy="130" r="3"/>
         </svg>
         <div class="cap"><span class="label">Fig. 2</span><span>Dashed gold lines carry digital audio. The custom PCB moves to higher-grade audio parts.</span></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="two">
+        <div class="prose rv">
+          <h3>Why build it</h3>
+          <p>I wanted a high-fidelity way to listen away from my phone. Affordable, customizable hi-fi players are hard to find, so I'm designing one from scratch.</p>
+          <h3 style="margin-top:20px">Next revision</h3>
+          <p>A custom KiCad PCB around a bare ESP32 module with higher-grade audio parts, a 3.5 mm headphone output for lossless FLAC and WAV, an e-ink display, an iPod-style click wheel, and a SOLIDWORKS enclosure.</p>
+        </div>
+        <div class="prose rv" style="--d:.1s">
+          <h3>Build log</h3>
+          <div class="timeline">
+            <div class="tl done"><i></i><span>Breadboard prototype</span><span class="label">Done</span></div>
+            <div class="tl done"><i></i><span>Perfboard with LCD, knob, USB-C</span><span class="label">Done</span></div>
+            <div class="tl done"><i></i><span>Firmware: streaming, SD, menus</span><span class="label">Done</span></div>
+            <div class="tl wip"><i></i><span>Custom KiCad PCB</span><span class="label">Now</span></div>
+            <div class="tl tl-next"><i></i><span>3.5 mm output, FLAC / WAV</span><span class="label">Next</span></div>
+            <div class="tl tl-next"><i></i><span>E-ink display and click wheel</span><span class="label">Next</span></div>
+            <div class="tl tl-next"><i></i><span>SOLIDWORKS enclosure</span><span class="label">Next</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="block proj-gal">
+      <div class="gallery two-up">
+        <figure class="rv"><img src="img/mp3-parts.jpg" alt="Prototype parts: ESP32 dev board, SD card module, LiPo battery, perfboard, and breadboard kit" loading="lazy"><figcaption><span class="label">Fig. 3</span><span>Prototype parts: ESP32 board, microSD module, LiPo battery, and perfboard.</span></figcaption></figure>
+        <figure class="rv" style="--d:.08s"><img class="fig-box" src="img/hifi-mockup.svg" alt="Mockup of the next revision: a cream iPod-style body with an e-ink screen and a click wheel" loading="lazy"><figcaption><span class="label">Fig. 4</span><span>Where it's headed: e-ink screen and click wheel.</span></figcaption></figure>
       </div>
     </section>
 
@@ -544,6 +1042,8 @@ html{-webkit-tap-highlight-color:transparent}
 <div data-view="apex" hidden>
   <div class="wrap p-top">
     <button class="back" data-go="home">← All work</button>
+    <div class="proj-hero">
+      <div class="proj-l">
     <div class="p-head">
       <span class="label rv">01 · Tresca Design for ACV Auctions · <span style="white-space:nowrap">2023–24</span></span>
       <h1 class="rv" style="--d:.1s">APEX Engine <em>Diagnostic Module</em></h1>
@@ -555,17 +1055,19 @@ html{-webkit-tap-highlight-color:transparent}
       <div><span class="label">Platform</span><b>Raspberry Pi</b></div>
       <div><span class="label">Status</span><b>Shipped</b></div>
     </div>
-    <div class="p-fig cut rv"><img src="img/apex-next.webp" alt="Render of the assembled next-generation APEX unit covered in water droplets" width="636" height="604"></div>
-
-    <section class="block">
-      <div class="stats">
-        <div class="stat rv"><b>3,000+</b><span>units flashed, refurbished, and tested</span></div>
-        <div class="stat rv" style="--d:.08s"><b>$100K+</b><span>annual savings from in-house manufacturing</span></div>
-        <div class="stat rv" style="--d:.16s"><b>150+</b><span>completed builds per week</span></div>
-        <div class="stat rv" style="--d:.24s"><b>50+</b><span>refurbishments per week</span></div>
+        <div class="prose proj-role rv">
+          <h3>My role</h3>
+          <ul class="ln">
+            <li>Ran a two-person production team with minimal oversight and met every delivery deadline.</li>
+            <li>Brought manufacturing in-house, saving over $100K a year.</li>
+            <li>Trained two UB externs in battery-module assembly.</li>
+            <li>Wrote test procedures, failure reports, and proposals for senior engineers.</li>
+          </ul>
+        </div>
       </div>
-    </section>
-
+        <figure class="proj-r rv"><div class="td-fig" tabindex="0" data-teardown-static="apex-square" role="img" aria-label="APEX production unit. Hover or tap to take it apart."></div>
+          <figcaption><span class="label">Fig. 1</span><span>Production unit: top shell with foam inserts, side mics and the CM4 main board; base with the 3 × AA pack.</span></figcaption></figure>
+    </div>
     <section class="block">
       <div class="sec-head rv"><h2>Production <em>line</em></h2><span class="label">Bench flow</span></div>
       <div class="steps">
@@ -575,40 +1077,23 @@ html{-webkit-tap-highlight-color:transparent}
         <div class="step rv" style="--d:.24s"><h4>Log</h4><p>Labeled and recorded for full traceability.</p></div>
       </div>
     </section>
-
-    <section class="block">
-      <div class="two">
-        <div class="prose rv">
-          <h3>My role</h3>
-          <ul class="ln">
-            <li>Ran a two-person production team with minimal oversight and met every delivery deadline.</li>
-            <li>Brought manufacturing in-house, saving over $100K a year.</li>
-            <li>Trained two UB externs in battery-module assembly.</li>
-            <li>Wrote test procedures, failure reports, and proposals for senior engineers.</li>
-          </ul>
-        </div>
-        <figure class="rv" style="--d:.1s">
-          <img src="img/apex-render.jpg" alt="Exploded render of the APEX device: lid, circuit board, case with orange waveform graphic, battery, and base" style="aspect-ratio:734/477" loading="lazy">
-          <figcaption><span class="label">Fig. 1</span><span>Exploded view of the enclosure stack. Render courtesy of ACV Auctions.</span></figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="block">
-      <div class="sec-head rv"><h2>Next <em>generation</em></h2><span class="label">Redesigned enclosure</span></div>
-      <div class="nextgen">
-        <figure class="rv"><div class="stage"><img src="img/apex-next-exploded.webp" alt="Exploded render of the next-generation APEX: octagonal lid, carrier board, gasket, and base with threaded inserts" width="900" height="819" loading="lazy"></div></figure>
-      </div>
-    </section>
-
-    <section class="block">
+    <section class="block proj-gal">
       <div class="gallery">
-        <figure class="rv"><img src="img/apex-internals.jpg" alt="An APEX unit opened up: orange case with Raspberry Pi compute module carrier board, black lid holding the battery pack" loading="lazy"><figcaption><span class="label">Fig. 2</span><span>Inside a production unit.</span></figcaption></figure>
-        <figure class="rv" style="--d:.06s"><img src="img/apex-shelf.jpg" alt="Shelves of assembled APEX units and boxed retail packages" loading="lazy"><figcaption><span class="label">Fig. 3</span><span>Batches staged by assembly state.</span></figcaption></figure>
-        <figure class="rv" style="--d:.08s"><img src="img/apex-cases.jpg" alt="Box of orange APEX protective covers" loading="lazy"><figcaption><span class="label">Fig. 4</span><span>Protective covers ready for kitting.</span></figcaption></figure>
-        <figure class="rv" style="--d:.16s"><img src="img/apex-floor.jpg" alt="Tresca Design production floor with shelving and pallet jack" loading="lazy"><figcaption><span class="label">Fig. 5</span><span>The production floor.</span></figcaption></figure>
+        <figure class="rv"><img src="img/apex-internals.jpg" alt="An APEX unit opened up: orange case with Raspberry Pi compute module carrier board, black lid holding the battery pack" loading="lazy"><figcaption><span class="label">Fig. 3</span><span>Inside a production unit.</span></figcaption></figure>
+        <figure class="rv" style="--d:.06s"><img src="img/apex-shelf.jpg" alt="Shelves of assembled APEX units and boxed retail packages" loading="lazy"><figcaption><span class="label">Fig. 4</span><span>Batches staged by assembly state.</span></figcaption></figure>
+        <figure class="rv" style="--d:.08s"><img src="img/apex-cases.jpg" alt="Box of orange APEX protective covers" loading="lazy"><figcaption><span class="label">Fig. 5</span><span>Protective covers ready for kitting.</span></figcaption></figure>
+        <figure class="rv" style="--d:.16s"><img src="img/apex-floor.jpg" alt="Tresca Design production floor with shelving and pallet jack" loading="lazy"><figcaption><span class="label">Fig. 6</span><span>The production floor.</span></figcaption></figure>
       </div>
     </section>
+    <section class="block">
+      <div class="stats">
+        <div class="stat rv"><b>3,000+</b><span>units flashed, refurbished, and tested</span></div>
+        <div class="stat rv" style="--d:.08s"><b>$100K+</b><span>annual savings from in-house manufacturing</span></div>
+        <div class="stat rv" style="--d:.16s"><b>150+</b><span>completed builds per week</span></div>
+        <div class="stat rv" style="--d:.24s"><b>50+</b><span>refurbishments per week</span></div>
+      </div>
+    </section>
+
 
     <div class="next">
       <button data-go="home"><span class="label">← Back</span><b>All work</b></button>
@@ -621,19 +1106,31 @@ html{-webkit-tap-highlight-color:transparent}
 <div data-view="quickjot" hidden>
   <div class="wrap p-top">
     <button class="back" data-go="home">← All work</button>
-    <div class="p-head">
-      <span class="label rv">03 · UB Forge Fellowship · 2026</span>
-      <h1 class="rv" style="--d:.1s"><em>QuickJot</em></h1>
-      <p class="lede rv" style="--d:.2s">A voice-journaling web app that helps people see patterns in their own thinking. Talk or type, and it organizes the entry and links it to what you've said before.</p>
-    </div>
-    <div class="spec rv">
-      <div><span class="label">Role</span><b>Co-founder &amp; lead developer</b></div>
-      <div><span class="label">Program</span><b>UB Forge, Fall 2026</b></div>
-      <div><span class="label">Stack</span><b>JS · Whisper · LLM</b></div>
-      <div><span class="label">Status</span><b>In development</b></div>
-    </div>
-    <div class="p-fig rv">
-      <svg viewBox="0 0 320 400" role="img" aria-label="Wireframe of the QuickJot phone interface with a record button and recent entries">
+    <div class="proj-hero">
+      <div class="proj-l">
+        <div class="p-head">
+          <span class="label rv">03 · UB Forge · 2026</span>
+          <h1 class="rv" style="--d:.1s"><em>QuickJot</em></h1>
+          <p class="lede rv" style="--d:.2s">An introspective voice-journaling app for iOS and the web. Talk or type; it cleans up the entry, links it to what you've said before, and shows how your thinking connects over time.</p>
+        </div>
+        <div class="spec rv">
+          <div><span class="label">Role</span><b>Co-founder &amp; lead developer</b></div>
+          <div><span class="label">Program</span><b>UB Forge, Sept 2026 –</b></div>
+          <div><span class="label">Stack</span><b>React Native · Expo · Supabase · Claude API</b></div>
+          <div><span class="label">Status</span><b>Preparing for App Store release</b></div>
+        </div>
+        <div class="prose proj-role rv">
+          <h3>My role</h3>
+          <ul class="ln">
+            <li>Co-founded QuickJot with a fellow engineer and led development from concept to a working app on iOS and the web.</li>
+            <li>Own product design, the interface, audio input, and the speech-to-text and AI pipeline.</li>
+            <li>Built on-device Apple speech recognition and a Threads map that shows how entries connect over time.</li>
+            <li>Pitched QuickJot to investors at 43North and present progress at Forge check-ins and demo days.</li>
+          </ul>
+        </div>
+      </div>
+      <figure class="proj-r rv"><div class="p-fig">
+        <svg viewBox="0 0 320 400" role="img" aria-label="Wireframe of the QuickJot phone interface with a record button and recent entries">
         <rect class="s-box" x="70" y="20" width="180" height="360" rx="22"/>
         <rect x="130" y="32" width="60" height="5" rx="2.5" style="fill:var(--rule)"/>
         <text class="s-tc" x="90" y="70">TODAY</text>
@@ -643,44 +1140,42 @@ html{-webkit-tap-highlight-color:transparent}
         <rect class="s-box" x="90" y="212" width="140" height="44" rx="4"/><text class="s-ts" x="100" y="230">Weekly reflection</text><text class="s-tc" x="100" y="246">INSIGHT</text>
         <circle cx="160" cy="306" r="26" class="s-box hot"/>
         <circle cx="160" cy="306" r="8" class="s-dot"/>
-        <path class="s-wire" d="M90 352 H230"/>
+        <path class="s-wire" d="M90 342 H230"/><text class="s-tc" x="113" y="360" text-anchor="middle" style="font-size:7px">JOURNAL</text><text class="s-tc" x="160" y="360" text-anchor="middle" style="font-size:7px">THREADS</text><text class="s-tc" x="207" y="360" text-anchor="middle" style="font-size:7px">INSIGHTS</text>
         <text class="s-ts" x="16" y="306">REC</text><path class="s-wire" d="M40 302 H130" stroke-dasharray="2 3"/>
         <text class="s-ts" x="256" y="130">ENTRY</text><path class="s-wire" d="M252 126 H232" stroke-dasharray="2 3"/>
       </svg>
+      </div><figcaption><span class="label">Fig. 1</span><span>Journal, Threads and Insights: record an entry and see what it links to.</span></figcaption></figure>
     </div>
 
     <section class="block">
       <div class="sec-head rv"><h2>Entry <em>pipeline</em></h2><span class="label">After you speak</span></div>
       <div class="diagram rv">
-        <svg viewBox="0 0 900 230" role="img" aria-label="Pipeline: voice recording goes to Whisper transcription, then an LLM dates, cleans and titles the entry, then links it to related past entries, which feed the insights pages.">
-          <rect class="s-box hot" x="20" y="60" width="140" height="80"/><text class="s-tc" x="34" y="80">01 CAPTURE</text><text class="s-tb" x="34" y="110">Voice / text</text><text class="s-ts" x="34" y="126">audio input</text>
+        <svg viewBox="0 0 900 230" role="img" aria-label="Pipeline: a voice or text entry is transcribed on the device with Apple speech recognition, an AI pass using Claude, ChatGPT or Apple's on-device model titles and cleans it up, it is linked to related past entries, and the links feed the Threads map and Insights reports.">
+          <rect class="s-box hot" x="20" y="60" width="140" height="80"/><text class="s-tc" x="34" y="80">01 CAPTURE</text><text class="s-tb" x="34" y="110">Voice / text</text><text class="s-ts" x="34" y="126">iOS or web</text>
           <path class="s-sig" d="M160 100 H200"/>
-          <rect class="s-box" x="200" y="60" width="150" height="80"/><text class="s-tc" x="214" y="80">02 TRANSCRIBE</text><text class="s-tb" x="214" y="110">Whisper</text><text class="s-ts" x="214" y="126">speech → text</text>
+          <rect class="s-box" x="200" y="60" width="150" height="80"/><text class="s-tc" x="214" y="80">02 TRANSCRIBE</text><text class="s-tb" x="214" y="110">On-Device</text><text class="s-ts" x="214" y="126">Apple speech recognition</text>
           <path class="s-sig" d="M350 100 H390"/>
-          <rect class="s-box" x="390" y="60" width="160" height="80"/><text class="s-tc" x="404" y="80">03 STRUCTURE</text><text class="s-tb" x="404" y="110">LLM pass</text><text class="s-ts" x="404" y="126">date · clean up · title</text>
+          <rect class="s-box" x="390" y="60" width="160" height="80"/><text class="s-tc" x="404" y="80">03 STRUCTURE</text><text class="s-tb" x="404" y="110">AI pass</text><text class="s-ts" x="404" y="126">title · clean up</text>
           <path class="s-sig" d="M550 100 H590"/>
-          <rect class="s-box" x="590" y="60" width="150" height="80"/><text class="s-tc" x="604" y="80">04 CONNECT</text><text class="s-tb" x="604" y="110">Link entries</text><text class="s-ts" x="604" y="126">keeps original dates</text>
+          <rect class="s-box" x="590" y="60" width="150" height="80"/><text class="s-tc" x="604" y="80">04 CONNECT</text><text class="s-tb" x="604" y="110">Link entries</text><text class="s-ts" x="604" y="126">new ideas to past ones</text>
           <path class="s-sig" d="M740 100 H780"/>
-          <rect class="s-box" x="780" y="60" width="100" height="80"/><text class="s-tc" x="794" y="80">05 VIEW</text><text class="s-tb" x="794" y="110">Insights</text><text class="s-ts" x="794" y="126">patterns</text>
+          <rect class="s-box" x="780" y="60" width="100" height="80"/><text class="s-tc" x="794" y="80">05 VIEW</text><text class="s-tb" x="794" y="110">Threads</text><text class="s-ts" x="794" y="126">map · Insights</text>
+          <text class="s-ts" x="404" y="40">Claude, ChatGPT, or Apple's on-device model</text>
           <path class="s-wire" d="M665 140 V185 H95 V140" stroke-dasharray="2 4"/><text class="s-ts" x="300" y="202">new ideas relate back to past entries</text>
         </svg>
-        <div class="cap"><span class="label">Fig. 1</span><span>Each stage in the order an entry passes through it.</span></div>
+        <div class="cap"><span class="label">Fig. 2</span><span>Each stage in the order an entry passes through it.</span></div>
       </div>
     </section>
 
     <section class="block">
       <div class="two">
         <div class="prose rv">
-          <h3>What I'm building</h3>
-          <ul class="ln">
-            <li>The interface: navigation, voice recording, and home, category, and note pages.</li>
-            <li>Audio input and speech-to-text integration.</li>
-            <li>A pipeline that transcribes with Whisper, then uses an LLM to date, clean, title, and link entries.</li>
-          </ul>
+          <h3>Model-agnostic AI</h3>
+          <p>The pipeline runs on Claude, ChatGPT, or Apple's on-device model. It titles and cleans up each entry, links new ideas to past ones, and writes Insights reports that cite the entries behind each finding.</p>
         </div>
         <div class="prose rv" style="--d:.1s">
           <h3>Through UB Forge</h3>
-          <p>Selected for the Forge Fellowship through a competitive application and interview. I present at weekly check-ins and demo days, and attend investor events and 43North showcases.</p>
+          <p>I joined the Forge Fellowship through a competitive application and interview, and I'm now its Director of Growth &amp; Community. QuickJot grew out of weekly check-ins and demo days, shaped by feedback from Forge mentors.</p>
           <p>The goal: a fast-capture journal that feels calm, reflecting your thinking back to you instead of acting like another assistant.</p>
         </div>
       </div>
@@ -692,10 +1187,147 @@ html{-webkit-tap-highlight-color:transparent}
     </div>
   </div>
 </div>
+
+<!-- ═══════════ OFF THE CLOCK ═══════════
+     To add a photo: put it in img/ and swap the <div class="slot">…</div> for
+     <img src="img/your-photo.jpg" alt="what's in it" style="aspect-ratio:4/5;object-fit:cover">  -->
+<div data-view="off-the-clock" hidden>
+  <div class="wrap p-top otc-top">
+    <button class="back" data-go="home">← Home</button>
+    <div class="otc-head">
+      <div class="p-head">
+        <h1 class="rv" style="--d:.1s">Off the <em>clock</em></h1>
+        <span class="label rv" style="--d:.15s">Outside of engineering</span>
+      </div>
+      <div class="rv" style="--d:.2s"><h2 class="is-line">Steven Pham is <span class="rot" aria-live="off"><span class="rot-in"><span>Vietnamese</span><span>an engineer</span><span>a climber</span><span>a keyboard enthusiast</span><span>a writer</span><span>a guitarist</span><span>a filmmaker</span><span>Vietnamese</span></span></span><span class="sr-only">Vietnamese, an engineer, a climber, a keyboard enthusiast, a writer, a guitarist and a filmmaker.</span></h2></div>
+      <p class="favs-hint">(Hover over an item to expand)</p>
+      <div class="favs favs-top">
+        <div class="fcol media rv" data-dir="r">
+          <h3 class="fh">Media</h3>
+          <div class="tabs">
+            <div class="tab" tabindex="0"><span class="tname"><i>Music</i><small>R&amp;B and dream pop</small></span>
+              <div class="fly"><img src="img/fav-record.svg" alt="Engraving of a vinyl record" loading="lazy">
+<ul><li><i>Frank Ocean</i></li><li><i>Sade</i></li><li><i>Cocteau Twins</i></li><li><i>Lana Del Rey</i></li><li><i>Charli XCX</i></li></ul>
+          <p>Mostly R&amp;B and dream pop: soft, close-up vocals and hazy textures, with some sharper art-pop when I want the energy up.</p>
+              </div></div>
+            <div class="tab" tabindex="0"><span class="tname"><i>Films</i><small>Four I keep rewatching</small></span>
+              <div class="fly"><img src="img/fav-reel.svg" alt="Engraving of a film reel" loading="lazy">
+<ul>
+            <li><i>About Time</i><small>Richard Curtis, 2013</small></li>
+            <li><i>Past Lives</i><small>Celine Song, 2023</small></li>
+            <li><i>Se7en</i><small>David Fincher, 1995</small></li>
+            <li><i>Bones and All</i><small>Luca Guadagnino, 2022</small></li>
+          </ul>
+              </div></div>
+            <div class="tab" tabindex="0"><span class="tname"><i>Books</i><small>Picture books to the Stoics</small></span>
+              <div class="fly"><img src="img/fav-book.svg" alt="Engraving of an open book" loading="lazy">
+<ul>
+            <li><i>Chrysanthemum</i><small>Kevin Henkes</small></li>
+            <li><i>Flowers for Algernon</i><small>Daniel Keyes</small></li>
+            <li><i>The Butterfly's Burden</i><small>Mahmoud Darwish</small></li>
+            <li><i>Man and His Symbols</i><small>Carl Jung</small></li>
+            <li><i>Meditations</i><small>Marcus Aurelius</small></li>
+            <li><i>Atomic Habits</i><small>James Clear</small></li>
+          </ul>
+              </div></div>
+          </div>
+        </div>
+        <div class="fcol tech rv" data-dir="r" style="--d:.1s">
+          <h3 class="fh">Tech</h3>
+          <ul>
+            <li class="tditem"><span class="tdname"><i>Moondrop Aria 2</i><small>In-ear monitors</small></span><div class="tfly"><div class="td-fig td-mini" data-teardown-static="iem" role="img" aria-label="Moondrop Aria 2, exploded line drawing"></div></div></li>
+            <li class="tditem"><span class="tdname"><i>Wooting keyboard</i><small>Modded: Sticky Rice switches</small></span><div class="tfly"><div class="td-fig td-mini" data-teardown-static="keyboard" role="img" aria-label="Wooting keyboard, exploded line drawing"></div></div></li>
+            <li class="tditem"><span class="tdname"><i>Endgame Gear XM2we</i><small>Wireless mouse</small></span><div class="tfly"><div class="td-fig td-mini" data-teardown-static="mouse" role="img" aria-label="Endgame Gear XM2we, exploded line drawing"></div></div></li>
+          </ul>
+        </div>
+        <div class="fcol hob rv" data-dir="l" style="--d:.15s">
+          <h3 class="fh">Hobbies</h3>
+          <div class="tabs">
+            <div class="tab" tabindex="0"><span class="tname"><i>Bouldering</i><small>Climbing V6</small></span>
+              <div class="fly">
+<div class="climb-row mini">
+            <figure class="cframe">
+              <div class="cimg"><img class="ph" src="img/climb-1.jpg" alt="" loading="lazy"><img class="ln" src="img/climb-1.svg" alt="Line drawing of Steven on the wall, move 1: toe hook" loading="lazy"><svg class="fbd" viewBox="0 0 700 875" aria-hidden="true"><defs><marker id="ah1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs><line class="loa" x1="470" y1="285" x2="470" y2="495"/><line class="vec g" x1="470" y1="345" x2="470" y2="463" marker-end="url(#ah1)"/><text class="lab" x="488" y="452"><tspan font-style="italic">mg</tspan></text><circle class="pt" cx="458" cy="252" r="4.5"/><line class="vec" x1="458" y1="252" x2="452" y2="152" marker-end="url(#ah1)"/><text class="lab" x="452" y="128" text-anchor="middle"><tspan font-style="italic">F</tspan><tspan class="sub" dy="5">hands</tspan></text><circle class="pt" cx="215" cy="332" r="4.5"/><line class="vec" x1="215" y1="332" x2="125" y2="345" marker-end="url(#ah1)"/><text class="lab" x="100" y="336" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan class="sub" dy="5">toe</tspan></text><circle class="pt" cx="400" cy="562" r="4.5"/><line class="vec" x1="400" y1="562" x2="425" y2="470" marker-end="url(#ah1)"/><text class="lab" x="392" y="470" text-anchor="middle"><tspan font-style="italic">N</tspan><tspan class="sub" dy="5">foot</tspan></text><circle class="com" cx="470" cy="345" r="11"/><path class="comq" d="M470 345L481 345A11 11 0 0 1 470 356Z M470 345L459 345A11 11 0 0 1 470 334Z"/><text class="eq" x="24" y="846">ΣF = 0 · ΣM = 0</text><text class="eq" x="676" y="846" text-anchor="end">FIG. C01</text></svg></div>
+              <figcaption><span class="label">01</span><span>Toe hook</span></figcaption>
+            </figure>
+            <figure class="cframe">
+              <div class="cimg"><img class="ph" src="img/climb-2.jpg" alt="" loading="lazy"><img class="ln" src="img/climb-2.svg" alt="Line drawing of Steven on the wall, move 2: lock-off" loading="lazy"><svg class="fbd" viewBox="0 0 700 875" aria-hidden="true"><defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs><line class="loa" x1="385" y1="418" x2="385" y2="628"/><line class="vec g" x1="385" y1="478" x2="385" y2="596" marker-end="url(#ah2)"/><text class="lab" x="402" y="585"><tspan font-style="italic">mg</tspan></text><circle class="pt" cx="290" cy="384" r="4.5"/><line class="vec" x1="290" y1="384" x2="238" y2="320" marker-end="url(#ah2)"/><text class="lab" x="226" y="300" text-anchor="middle"><tspan font-style="italic">F</tspan><tspan class="sub" dy="5">hands</tspan></text><circle class="pt" cx="228" cy="600" r="4.5"/><line class="vec" x1="228" y1="600" x2="304" y2="556" marker-end="url(#ah2)"/><text class="lab" x="312" y="590" text-anchor="middle"><tspan font-style="italic">N</tspan><tspan class="sub" dy="5">1</tspan></text><circle class="pt" cx="372" cy="552" r="4.5"/><line class="vec" x1="372" y1="552" x2="395" y2="492" marker-end="url(#ah2)"/><text class="lab" x="428" y="512" text-anchor="middle"><tspan font-style="italic">N</tspan><tspan class="sub" dy="5">2</tspan></text><circle class="com" cx="385" cy="478" r="11"/><path class="comq" d="M385 478L396 478A11 11 0 0 1 385 489Z M385 478L374 478A11 11 0 0 1 385 467Z"/><text class="eq" x="24" y="846">ΣF = 0 · ΣM = 0</text><text class="eq" x="676" y="846" text-anchor="end">FIG. C02</text></svg></div>
+              <figcaption><span class="label">02</span><span>Lock-off</span></figcaption>
+            </figure>
+            <figure class="cframe">
+              <div class="cimg"><img class="ph" src="img/climb-3.jpg" alt="" loading="lazy"><img class="ln" src="img/climb-3.svg" alt="Line drawing of Steven on the wall, move 3: match" loading="lazy"><svg class="fbd" viewBox="0 0 700 875" aria-hidden="true"><defs><marker id="ah3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs><line class="loa" x1="368" y1="360" x2="368" y2="570"/><line class="vec g" x1="368" y1="420" x2="368" y2="538" marker-end="url(#ah3)"/><text class="lab" x="385" y="525"><tspan font-style="italic">mg</tspan></text><circle class="pt" cx="285" cy="215" r="4.5"/><line class="vec" x1="285" y1="215" x2="262" y2="125" marker-end="url(#ah3)"/><text class="lab" x="258" y="104" text-anchor="middle"><tspan font-style="italic">F</tspan><tspan class="sub" dy="5">hands</tspan></text><circle class="pt" cx="308" cy="598" r="4.5"/><line class="vec" x1="308" y1="598" x2="323" y2="512" marker-end="url(#ah3)"/><text class="lab" x="292" y="512" text-anchor="middle"><tspan font-style="italic">N</tspan><tspan class="sub" dy="5">1</tspan></text><circle class="pt" cx="440" cy="688" r="4.5"/><line class="vec" x1="440" y1="688" x2="412" y2="602" marker-end="url(#ah3)"/><text class="lab" x="392" y="610" text-anchor="middle"><tspan font-style="italic">N</tspan><tspan class="sub" dy="5">2</tspan></text><circle class="com" cx="368" cy="420" r="11"/><path class="comq" d="M368 420L379 420A11 11 0 0 1 368 431Z M368 420L357 420A11 11 0 0 1 368 409Z"/><text class="eq" x="24" y="846">ΣF = 0 · ΣM = 0</text><text class="eq" x="676" y="846" text-anchor="end">FIG. C03</text></svg></div>
+              <figcaption><span class="label">03</span><span>Match</span></figcaption>
+            </figure>
+          </div>
+                <p>Started bouldering in January 2026 and I climb V6. Fun fact: I can do a pull-up with +75 lbs!</p>
+                <p class="note">Free-body diagrams: <i>mg</i> at the centre of mass, <i>F</i> through the hands, <i>N</i> at the feet, <i>T</i> where a toe hooks.</p>
+              </div></div>
+            <div class="tab" tabindex="0"><span class="tname"><i>Guitar</i><small>Acoustic, in my room</small></span>
+              <div class="fly">
+                <div class="pl"><img class="ph" src="img/hobby-guitar.jpg" alt="" loading="lazy"><img class="la ln" src="img/la-guitar.svg" alt="Steven playing an acoustic guitar in his room, photo fading into a line drawing" loading="lazy"></div>
+                <p>Mostly acoustic, played in my room.</p>
+              </div></div>
+            <div class="tab" tabindex="0"><span class="tname"><i>Keyboards</i><small>Modded Wooting 60%</small></span>
+              <div class="fly">
+                <div class="pl"><img class="ph" src="img/hobby-typing.jpg" alt="" loading="lazy"><img class="la ln" src="img/la-typing.svg" alt="Hands typing on a 60% keyboard, photo fading into a line drawing" loading="lazy"></div>
+                <p>A modded Wooting 60% with Everglide Sticky Rice switches.</p>
+              </div></div>
+            <div class="tab" tabindex="0"><span class="tname"><i>Filmmaking</i><small>iPhone, graded in Resolve</small></span>
+              <div class="fly">
+                <!-- swap for a YouTube embed: <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" style="width:100%;aspect-ratio:16/9;border:0" allowfullscreen loading="lazy"></iframe> -->
+                <div class="slot v"><img src="img/pompon-head.svg" alt="" style="width:18%"><span class="label">Video to come</span></div>
+                <p>Shot on iPhone, graded in DaVinci Resolve.</p>
+              </div></div>
+            <div class="tab" tabindex="0"><span class="tname"><i>Writing</i><small>Essays on Substack</small></span>
+              <div class="fly">
+                <div class="slot"><img src="img/pompon-head.svg" alt=""><span class="label">Photo to come</span></div>
+                <p>Essays on Substack. Some become scripts for my films.</p>
+                <a class="btn-line" href="#" target="_blank" rel="noopener">Read on Substack ↗</a><!-- TODO: Substack URL -->
+              </div></div>
+          </div>
+        </div>
+        <div class="fcol viet rv" data-dir="l" style="--d:.2s">
+          <h3 class="fh">Vietnam</h3>
+          <div class="tabs">
+            <div class="tab" tabindex="0"><span class="tname"><i>Favorite dishes</i><small>Four I always come back to</small></span>
+              <div class="fly"><div class="dishes">
+                <figure class="dish"><img src="img/dish-caphe.svg" alt="Engraving of a glass of iced coffee and a phin filter" loading="lazy"><figcaption><i class="vi">Cà phê sữa đá</i><small>Iced coffee with condensed milk</small></figcaption></figure>
+                <figure class="dish"><img src="img/dish-banhmi.svg" alt="Engraving of a bánh mì sandwich" loading="lazy"><figcaption><i class="vi">Bánh mì</i><small>Baguette with pickled veg and herbs</small></figcaption></figure>
+                <figure class="dish"><img src="img/dish-goicuon.svg" alt="Engraving of two fresh spring rolls and dipping sauce" loading="lazy"><figcaption><i class="vi">Gỏi cuốn</i><small>Fresh spring rolls</small></figcaption></figure>
+                <figure class="dish"><img src="img/dish-bun.svg" alt="Engraving of a bowl of noodles with grilled pork" loading="lazy"><figcaption><i class="vi">Bún thịt nướng</i><small>Grilled pork over rice noodles</small></figcaption></figure>
+              </div></div></div>
+            <div class="tab" tabindex="0"><span class="tname"><i>Views</i><small>Saigon, street and sky</small></span>
+              <div class="fly"><div class="views">
+                <video class="v-wide" src="img/view-lotus.mp4" poster="img/view-lotus.jpg" muted loop playsinline preload="none" aria-label="Lotus leaves floating on a pond, the sky reflected in the water"></video>
+                <img class="v-tall" src="img/view-flowerbox.jpg" alt="A flower shop at night in Saigon, its windows full of orchids and bright bouquets under a green sign" loading="lazy">
+                <img src="img/view-skyline.jpg" alt="Saigon from above, orange colonial roofs and trees giving way to towers in the haze" loading="lazy">
+                <img src="img/view-pool.jpg" alt="A rooftop pool and palm trees at sunset, the city stretching out below" loading="lazy">
+              </div>
+                <p>Saigon, from the street and from above.</p>
+              </div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="next">
+      <button data-go="home"><span class="label">← Back</span><b>All work</b></button>
+      <button data-scroll="contact"><span class="label">Say hello →</span><b>Contact</b></button>
+    </div>
+  </div>
+</div>
 </main>
 
 <div class="toast" id="toast" hidden role="status"></div>
 
+
+<!-- Teardown viewer (filled by the script below) -->
+<div class="td" id="td" hidden role="dialog" aria-modal="true" aria-labelledby="td-title">
+  <header><h3 id="td-title"></h3><button class="x" data-td-close aria-label="Close">×</button></header>
+  <div class="td-stage" data-td-toggle></div>
+  <footer><p id="td-note"></p><button class="tog" data-td-toggle>Assemble</button></footer>
+</div>
 <script>
 (function(){
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -750,6 +1382,153 @@ html{-webkit-tap-highlight-color:transparent}
     els.forEach(el=>io.observe(el));
   }
   show();
+
+
+  /* ── Media tabs: hovering a tab slides its list out beside it ── */
+  const tabs=[...document.querySelectorAll('.tab')];
+  /* the open column widens (its rule stretches); its list moves to one side and the pop-out fills the rest.
+     Columns to its left slide left and justify left; columns to its right slide right and justify right. */
+  const favRow=document.querySelector('.favs-top'), favCols=favRow?[...favRow.children]:[];
+  const wide=matchMedia('(min-width:640px)');
+  const blockW=c=>Math.max(...[...c.children].filter(x=>!x.classList.contains('rule')).map(x=>x.offsetWidth));
+  const setCols=ws=>favRow.style.setProperty('grid-template-columns',ws.map(w=>w.toFixed(1)+'px').join(' '),'important');
+  favCols.forEach(c=>{ const r=document.createElement('span'); r.className='rule'; r.setAttribute('aria-hidden','true'); c.prepend(r); });
+  const flipEls=()=>favRow?[...favRow.querySelectorAll('.rule,.fh,.tname i,.tname small,.tdname i,.tdname small')]:[];
+  const EASE='cubic-bezier(.45,0,.2,1)', DUR=820;
+  const layoutCols=(c,i)=>{
+    const W=favRow.clientWidth, cg=parseFloat(getComputedStyle(favRow).columnGap)||32, inner=W-3*cg;
+    if(i<0){ setCols([0,0,0,0].map(()=>inner/4)); favCols.forEach(x=>x.classList.remove('al-l','al-r','act')); return; }
+    const others=favCols.filter(x=>x!==c), o=Math.max(...others.map(blockW))+8, b=blockW(c);
+    let A=inner-3*o; const pw=Math.max(170,Math.min(420,A-b-cg)); A=Math.max(A,b+cg+pw);
+    favRow.style.setProperty('--pw',pw+'px'); setCols(favCols.map(x=>x===c?A:(inner-A)/3));
+    favCols.forEach((x,j)=>{ x.classList.toggle('act',j===i);
+      const left=j<i||(j===i&&x.dataset.dir!=='l'); x.classList.toggle('al-l',left); x.classList.toggle('al-r',!left); }); };
+  let lastKey=null;
+  const markCol=el=>{ if(!favRow) return;
+    if(!wide.matches){ favRow.style.removeProperty('grid-template-columns'); favCols.forEach(x=>x.classList.remove('al-l','al-r','act')); lastKey=null; return; }
+    const c=el&&el.closest('.fcol'), i=favCols.indexOf(c), key=i+':'+favRow.clientWidth;
+    if(key===lastKey) return; const first=lastKey!==null; lastKey=key;
+    const els=flipEls(), before=first&&!reduce?els.map(e=>e.getBoundingClientRect()):null;
+    layoutCols(c,i);
+    if(!before) return;
+    els.forEach((e,k)=>{ const A=before[k], B=e.getBoundingClientRect(); if(!B.width) return;
+      const dx=A.left-B.left, sx=e.classList.contains('rule')?A.width/B.width:1;
+      if(Math.abs(dx)<.5&&Math.abs(sx-1)<.002) return;
+      e.style.transition='none'; e.style.transform=`translate3d(${dx}px,0,0)`+(sx!==1?` scaleX(${sx})`:''); });
+    favRow.offsetWidth;
+    requestAnimationFrame(()=>els.forEach(e=>{ if(!e.style.transform) return;
+      e.style.transition=`transform ${DUR}ms ${EASE}`; e.style.transform=''; })); };
+  addEventListener('resize',()=>{ lastKey=null; markCol(document.querySelector('.favs-top .tab.on, .favs-top .tditem.on')); });
+  requestAnimationFrame(()=>markCol(null));
+  const showTab=t=>{ tabs.forEach(x=>{ x.classList.toggle('on',x===t); x.querySelectorAll('video').forEach(v=>{ if(x===t&&!reduce){ v.play().catch(()=>{}); } else v.pause(); }); }); if(t) markCol(t); else if(!document.querySelector('.tditem.on')) markCol(null); };
+  tabs.forEach(t=>{ t.addEventListener('mouseenter',()=>{ if(typeof showItem==='function'&&document.querySelector('.tditem.on')) showItem(null,true); showTab(t); }); t.addEventListener('focus',()=>showTab(t)); });
+  document.querySelectorAll('.tabs').forEach(box=>box.closest('.fcol').addEventListener('mouseleave',()=>showTab(null)));
+
+  /* ── Tech: like the media tabs; the drawing pops out first, then comes apart ── */
+  const titems=[...document.querySelectorAll('.tditem')]; let tExplode;
+  const showItem=(li,keep)=>{ clearTimeout(tExplode);
+    titems.forEach(x=>{ const f=x.querySelector('.td-fig'); if(x!==li){ x.classList.remove('on'); if(f){ f._want=false; if(f._setOpen) f._setOpen(false); } } });
+    if(!li){ if(!keep&&!document.querySelector('.tab.on')) markCol(null); return; }
+    tabs.forEach(x=>{ x.classList.remove('on'); x.querySelectorAll('video').forEach(v=>v.pause()); }); markCol(li);
+    const fig=li.querySelector('.td-fig'); li.classList.add('on'); if(!fig) return; drawStatic(fig);
+    tExplode=setTimeout(()=>{ fig._want=true; if(fig._setOpen) fig._setOpen(true); },900); };
+  titems.forEach(li=>{ li.addEventListener('mouseenter',()=>showItem(li)); li.tabIndex=0; li.addEventListener('focus',()=>showItem(li)); });
+  document.querySelectorAll('.fcol.tech').forEach(u=>u.addEventListener('mouseleave',()=>showItem(null)));
+
+  /* ── favorites: hover (or tap) a column name to slide its graphic down ── */
+  document.querySelectorAll('.fcol').forEach(c=>{ if(!c.querySelector('.fhead')) return;
+    const h=c.querySelector('.fhead'), set=on=>{c.classList.toggle('open',on);h.setAttribute('aria-expanded',on);};
+    c.querySelector('.fh').addEventListener('mouseenter',()=>set(true));
+    c.addEventListener('mouseleave',()=>set(false));
+    h.addEventListener('click',()=>set(!c.classList.contains('open')));
+  });
+
+  /* ── teardown viewer ── */
+  const td=document.getElementById('td'), stage=td.querySelector('.td-stage'), tog=td.querySelector('.tog');
+  const cache={}; let anim=null, spread=0, groups=[], lastFocus=null;
+  const ease=t=>t<.5?4*t**3:1-(-2*t+2)**3/2;
+  function place(t){ for(const [g,p] of groups) g.setAttribute('transform',`translate(${(p.dx*t).toFixed(2)} ${(p.dy*t).toFixed(2)})`); }
+  function animateTo(target){
+    cancelAnimationFrame(anim); td.classList.remove('spread');
+    const from=spread, dur=reduce?0:1500*Math.abs(target-from), t0=performance.now();
+    const step=now=>{ const k=dur?Math.min(1,(now-t0)/dur):1; spread=from+(target-from)*ease(k); place(spread);
+      if(k<1) anim=requestAnimationFrame(step); else { td.classList.toggle('spread',target===1); tog.textContent=target===1?'Assemble':'Take apart'; } };
+    anim=requestAnimationFrame(step);
+  }
+  const loadTd=id=>cache[id]||(cache[id]=fetch('img/teardown/'+id+'.json').then(r=>{if(!r.ok)throw 0;return r.json();}));
+  function tdSvg(d,scope){
+    const c=d.colors||{};
+    const style=Object.entries(c.fills||{}).map(([k,v])=>`${scope} [data-fill="${k}"]{fill:${v}}`).join('')+
+      Object.entries(c.ink||{}).map(([k,v])=>`${scope} [data-part="${k}"] [data-line-role]{stroke:${v}}`).join('');
+    return `<svg viewBox="0 0 ${d.width} ${d.height}" role="img" aria-label="${d.title}, exploded view"><style>${style}</style>`+
+      d.parts.map(p=>`<g data-part="${p.id}">${p.markup}</g>`).join('')+`<g class="labels">${d.labels}</g></svg>`;
+  }
+  function crop(svg,m){ const b=svg.getBBox(); svg.setAttribute('viewBox',`${(b.x-m).toFixed(1)} ${(b.y-m).toFixed(1)} ${(b.width+2*m).toFixed(1)} ${(b.height+2*m).toFixed(1)}`); }
+  // still exploded drawings placed in the page (e.g. the two APEX enclosures)
+  const statics=[...document.querySelectorAll('[data-teardown-static]')];
+  // "NAME · SPEC" labels go on two lines: name, then the spec in a lighter line underneath
+  const splitLabels=d=>{ if(d._split) return; d._split=1;
+    d.labels=d.labels.replace(/(<text[^>]*?\sx="([\d.\-]+)"[^>]*>)([^<]*?) · ([^<]*)<\/text>/g,
+      (m,open,x,a,b)=>`${open}<tspan x="${x}" dy="-.2em">${a}</tspan><tspan class="spec" x="${x}" dy="1.2em">${b}</tspan></text>`); };
+  const drawStatic=async el=>{ if(el.dataset.done) return; el.dataset.done=1;
+    try{ const d=await loadTd(el.dataset.teardownStatic); splitLabels(d);
+      // 1. measure both states once in a throwaway SVG
+      const probe=document.createElement('div'); probe.className=el.className; probe.style.cssText='position:absolute;left:-9999px;top:0;width:800px;visibility:hidden;padding:0;border:0';
+      probe.innerHTML=tdSvg({...d,colors:{}},''); document.body.append(probe);
+      const ps=probe.querySelector('svg'), pg=[...ps.querySelectorAll('[data-part]')];
+      pg.forEach((g,i)=>g.setAttribute('transform',`translate(${d.parts[i].dx} ${d.parts[i].dy})`)); const A=ps.getBBox();
+      pg.forEach(g=>g.removeAttribute('transform')); const B=ps.getBBox(); probe.remove();
+      const m=4, x0=Math.min(A.x,B.x)-m, y0=Math.min(A.y,B.y)-m, w=Math.max(A.x+A.width,B.x+B.width)-x0+m, h=Math.max(A.y+A.height,B.y+B.height)-y0+m, vb=`${x0} ${y0} ${w} ${h}`;
+      // 2. one stacked SVG layer per part, so the browser can slide layers on the GPU
+      //    instead of repainting heavy line work every frame
+      const order=d.parts.map(p=>p.id), closed=d.assembled||order;
+      el.innerHTML=`<div class="layers" style="aspect-ratio:${w}/${h}">`+
+        d.parts.map(p=>`<svg class="layer" viewBox="${vb}" style="--dx:${p.dx};--dy:${p.dy}" data-id="${p.id}"><g data-part="${p.id}">${p.markup}</g></svg>`).join('')+
+        `<svg class="layer labels" viewBox="${vb}">${d.labels}</svg></div>`;
+      const box=el.querySelector('.layers'), layers=[...box.querySelectorAll('.layer[data-id]')];
+      const fit=()=>box.style.setProperty('--k',(box.clientWidth/w)+'px'); fit();
+      new ResizeObserver(fit).observe(box);
+      // paint order by z-index (no DOM moves, so running transitions are never interrupted)
+      const stack=ids=>layers.forEach(l=>l.style.zIndex=ids.indexOf(l.dataset.id)+1);
+      stack(closed); let tm;
+      const setOpen=on=>{ clearTimeout(tm);
+        if(on){ stack(order); requestAnimationFrame(()=>el.classList.add('open')); }
+        else { el.classList.remove('open'); tm=setTimeout(()=>stack(closed),1300); } };
+      el._setOpen=setOpen; if(el._want && !el.classList.contains('td-mini')) setOpen(true);
+      if(el.classList.contains('td-mini')) return;
+      el.addEventListener('mouseenter',()=>setOpen(true));
+      el.addEventListener('mouseleave',()=>setOpen(false));
+      el.addEventListener('focus',()=>setOpen(true));
+      el.addEventListener('blur',()=>setOpen(false));
+      el.addEventListener('click',()=>{ if(matchMedia('(hover:none)').matches) setOpen(!el.classList.contains('open')); });
+    }catch(_){ el.dataset.done=''; } };
+  if('IntersectionObserver' in window){ const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){drawStatic(e.target);so.unobserve(e.target);}}),{rootMargin:'300px'}); statics.forEach(el=>so.observe(el)); }
+  else statics.forEach(drawStatic);
+  async function openTeardown(id){
+    lastFocus=document.activeElement;
+    td.hidden=false; document.body.style.overflow='hidden';
+    stage.innerHTML='<span class="label">Loading drawing…</span>';
+    td.querySelector('.x').focus();
+    try{
+      const d=await loadTd(id);
+      document.getElementById('td-title').textContent=d.title;
+      document.getElementById('td-note').textContent=d.description;
+      stage.innerHTML=tdSvg(d,'#td');
+      groups=[...stage.querySelectorAll('[data-part]')].map((g,i)=>[g,d.parts[i]]);
+      // frame the drawing tightly: union of assembled and exploded bounds
+      const svg=stage.querySelector('svg'); place(1); const a=svg.getBBox(); place(0); const b=svg.getBBox();
+      const x0=Math.min(a.x,b.x), y0=Math.min(a.y,b.y), x1=Math.max(a.x+a.width,b.x+b.width), y1=Math.max(a.y+a.height,b.y+b.height), m=6;
+      svg.setAttribute('viewBox',`${(x0-m).toFixed(1)} ${(y0-m).toFixed(1)} ${(x1-x0+2*m).toFixed(1)} ${(y1-y0+2*m).toFixed(1)}`);
+      spread=0; place(0); setTimeout(()=>animateTo(1),250);
+    }catch(_){ stage.innerHTML='<span class="label">Couldn\'t load this drawing.</span>'; }
+  }
+  function closeTeardown(){ cancelAnimationFrame(anim); td.hidden=true; td.classList.remove('spread'); document.body.style.overflow=''; stage.innerHTML=''; if(lastFocus) lastFocus.focus(); }
+  document.addEventListener('click',e=>{
+    const o=e.target.closest('[data-teardown]'); if(o){e.preventDefault();openTeardown(o.dataset.teardown);return;}
+    if(e.target.closest('[data-td-close]')){closeTeardown();return;}
+    if(e.target.closest('[data-td-toggle]') && groups.length) animateTo(spread>.5?0:1);
+  });
+  addEventListener('keydown',e=>{ if(e.key==='Escape' && !td.hidden) closeTeardown(); });
 
   /* ── photo parallax: updates only when the page scrolls ── */
   const par=[...document.querySelectorAll('[data-parallax]')];

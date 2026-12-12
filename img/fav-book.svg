@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 190" role="img" aria-label="Engraving of an open book">
+<defs>
+<pattern id="h1" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="3.2" stroke="#EDE4CF" stroke-width=".7"/></pattern>
+<pattern id="h2" width="2.2" height="2.2" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="2.2" stroke="#EDE4CF" stroke-width=".75"/></pattern>
+<pattern id="hx" width="2.6" height="2.6" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><line x1="0" y1="0" x2="0" y2="2.6" stroke="#EDE4CF" stroke-width=".55"/><line x1="0" y1="0" x2="2.6" y2="0" stroke="#EDE4CF" stroke-width=".45"/></pattern>
+<pattern id="dots" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".45" fill="#EDE4CF"/><circle cx="2.5" cy="2.3" r=".35" fill="#EDE4CF"/></pattern>
+</defs>
+<path d="M30 70 Q90 44 150 62 Q210 44 270 70 L272 156 Q210 132 150 150 Q90 132 28 156 Z" fill="url(#h2)" stroke="#EDE4CF" stroke-width="0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M24 62 Q90 36 150 56 L150 148 Q90 128 24 150 Z" fill="#102219" stroke="#EDE4CF" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M276 62 Q210 36 150 56 L150 148 Q210 128 276 150 Z" fill="#102219" stroke="#EDE4CF" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M24 150 Q90 128 150 148 Q210 128 276 150 L276 158 Q210 136 150 156 Q90 136 24 158 Z" fill="#102219" stroke="#EDE4CF" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M40 72.0 Q90 52.0 140 64.0" fill="none" stroke="#EDE4CF" stroke-width="0.5" stroke-linecap="round" opacity="0.8"/>
+<path d="M160 64.0 Q210 52.0 260 72.0" fill="none" stroke="#EDE4CF" stroke-width="0.5" stroke-linecap="round" opacity="0.8"/>
+<path d="M40 80.3 Q90 61.1 140 72.6" fill="none" stroke="#EDE4CF" stroke-width="0.5" stroke-linecap="round" opacity="0.8"/>
+<path d="M160 72.6 Q210 61.1 260 80.3" fill="none" stroke="#EDE4CF" stroke-width="0.5" stroke-linecap="round" opacity="0.8"/>
+<path d="M40 88.6 Q90 70.2 140 81.2" fill="none" stroke="#EDE4CF" stroke-width="0.5" stroke-linecap="round" opacity="0.8"/>
+<path d="M160 81.2 Q210 70.2 260 88.6" fill="none" stroke="#EDE4CF" stroke-width="0.5" stroke-linecap="round" opacity="0.8"/>
+<path d="M40 96.9 Q90 79.3 140 89.8" fill="none" stroke="#EDE4CF" stroke-width="0.5" stroke-linecap="round" opacity="0.8"/>
+<path d="M160 89.8 Q210 79.3 260 96.9" fill="none" stroke="#EDE4CF" stroke-width="0.5" stroke-linecap="round" opacity="0.8"/>
+<path d="M40 105.2 Q90 88.4 140 98.4" fill="none" stroke="#EDE4CF" stroke-width="0.5" stroke-linecap="round" opacity="0.8"/>
+<path d="M160 98.4 Q210 88.4 260 105.2" fill="none" stroke="#EDE4CF" stroke-width="0.5" stroke-linecap="round" opacity="0.8"/>
+<path d="M40 113.5 Q90 97.5 140 107.0" fill="none" stroke="#EDE4CF" stroke-width="0.5" stroke-linecap="round" opacity="0.8"/>
+<path d="M160 107.0 Q210 97.5 260 113.5" fill="none" stroke="#EDE4CF" stroke-width="0.5" stroke-linecap="round" opacity="0.8"/>
+<path d="M40 121.8 Q90 106.6 140 115.6" fill="none" stroke="#EDE4CF" stroke-width="0.5" stroke-linecap="round" opacity="0.8"/>
+<path d="M160 115.6 Q210 106.6 260 121.8" fill="none" stroke="#EDE4CF" stroke-width="0.5" stroke-linecap="round" opacity="0.8"/>
+<path d="M40 130.1 Q90 115.7 140 124.2" fill="none" stroke="#EDE4CF" stroke-width="0.5" stroke-linecap="round" opacity="0.8"/>
+<path d="M160 124.2 Q210 115.7 260 130.1" fill="none" stroke="#EDE4CF" stroke-width="0.5" stroke-linecap="round" opacity="0.8"/>
+<path d="M40 138.4 Q90 124.8 140 132.8" fill="none" stroke="#EDE4CF" stroke-width="0.5" stroke-linecap="round" opacity="0.8"/>
+<path d="M160 132.8 Q210 124.8 260 138.4" fill="none" stroke="#EDE4CF" stroke-width="0.5" stroke-linecap="round" opacity="0.8"/>
+<path d="M150 56 L150 148" fill="none" stroke="#EDE4CF" stroke-width="0.9" stroke-linecap="round" opacity="1"/>
+<path d="M196 50 L204 50 L206 178 L200 172 L194 180 Z" fill="#102219" stroke="#EDE4CF" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

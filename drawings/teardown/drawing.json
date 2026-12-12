@@ -1,0 +1,303 @@
+{
+  "dependencies": "node_modules",
+  "modelScripts": [
+    "models/keyboard.js",
+    "models/iem.js",
+    "models/mouse.js",
+    "models/hifi.js",
+    "models/apex.js",
+    "models/apex-square.js"
+  ],
+  "drawings": [
+    {
+      "id": "keyboard",
+      "title": "Wooting 60%, modded",
+      "description": "Illustrative 60% keyboard with my mods: dark case, grey keycaps, and Everglide Sticky Rice V2 switches (clear housings, hot-pink stems). Generic layout and typical dimensions, not measured.",
+      "parts": [
+        {
+          "id": "case",
+          "name": "Case"
+        },
+        {
+          "id": "foam",
+          "name": "Case foam"
+        },
+        {
+          "id": "pcb",
+          "name": "PCB"
+        },
+        {
+          "id": "plate",
+          "name": "Switch plate"
+        },
+        {
+          "id": "switches",
+          "name": "Sticky Rice V2 switches"
+        },
+        {
+          "id": "stems",
+          "name": "Hot-pink stems"
+        },
+        {
+          "id": "keycaps",
+          "name": "Keycaps"
+        }
+      ],
+      "parameters": [],
+      "colors": {
+        "fills": {
+          "case": "#1E1F1D",
+          "foam": "#2A2622",
+          "pcb": "#1B2A20",
+          "plate": "#26282A",
+          "switches": "#E6E1EA",
+          "stems": "#FF4DA6",
+          "keycaps": "#6F6E6A"
+        },
+        "ink": {
+          "switches": "#3A3340"
+        }
+      }
+    },
+    {
+      "id": "iem",
+      "title": "In-ear monitor",
+      "description": "Generic single dynamic-driver IEM, standing in for the Moondrop Aria 2. Illustrative shell and dimensions, not Moondrop's design.",
+      "parts": [
+        {
+          "id": "faceplate",
+          "name": "Faceplate"
+        },
+        {
+          "id": "rear-shell",
+          "name": "Rear shell"
+        },
+        {
+          "id": "driver",
+          "name": "10 mm dynamic driver"
+        },
+        {
+          "id": "front-shell",
+          "name": "Front shell"
+        },
+        {
+          "id": "nozzle",
+          "name": "Nozzle and filter"
+        },
+        {
+          "id": "eartip",
+          "name": "Silicone ear tip"
+        },
+        {
+          "id": "plug",
+          "name": "2-pin cable"
+        }
+      ],
+      "parameters": [],
+      "colors": {
+        "fills": {
+          "eartip": "#2C2A27",
+          "driver": "#3A3127"
+        }
+      }
+    },
+    {
+      "id": "mouse",
+      "title": "Endgame Gear XM2we",
+      "description": "Endgame Gear XM2we with aftermarket Corepad skates. Shell drawn from the published 122 x 66 x 38.5 mm dimensions; internals simplified.",
+      "parts": [
+        {
+          "id": "skates",
+          "name": "Corepad skates · Aftermarket"
+        },
+        {
+          "id": "base",
+          "name": "Bottom shell · USB-C, 2.4 GHz"
+        },
+        {
+          "id": "pcb",
+          "name": "PCB · PixArt PAW3370, 19,000 CPI"
+        },
+        {
+          "id": "battery",
+          "name": "Battery · 410 mAh"
+        },
+        {
+          "id": "top",
+          "name": "Top shell · 122 × 66 × 38.5 mm, 63 g"
+        },
+        {
+          "id": "buttons",
+          "name": "Main buttons · Kailh GO optical"
+        },
+        {
+          "id": "wheel",
+          "name": "Scroll wheel · TTC silver encoder"
+        },
+        {
+          "id": "side",
+          "name": "Side buttons · Kailh GM 2.0"
+        }
+      ],
+      "parameters": [],
+      "colors": {
+        "fills": {
+          "skates": "#D9D1C1",
+          "pcb": "#1F2A1F"
+        },
+        "ink": {
+          "skates": "#2A2520"
+        }
+      },
+      "orderAssembled": [
+        "skates",
+        "base",
+        "pcb",
+        "battery",
+        "top",
+        "wheel",
+        "buttons",
+        "side"
+      ]
+    },
+    {
+      "id": "hifi",
+      "title": "Portable hi-fi player",
+      "description": "My player: e-ink screen, ANO click wheel, ESP32, I²S DAC, microSD, 3.5 mm out, USB-C and a 1200 mAh cell. Layout is a concept, with dimensions estimated from the mockup.",
+      "parts": [
+        {
+          "id": "shell",
+          "name": "Rear shell"
+        },
+        {
+          "id": "battery",
+          "name": "1200 mAh battery"
+        },
+        {
+          "id": "pcb",
+          "name": "Main PCB"
+        },
+        {
+          "id": "encoder",
+          "name": "ANO wheel encoder"
+        },
+        {
+          "id": "display",
+          "name": "E-ink display"
+        },
+        {
+          "id": "faceplate",
+          "name": "Faceplate"
+        },
+        {
+          "id": "wheel",
+          "name": "Click wheel"
+        }
+      ],
+      "parameters": [],
+      "colors": {
+        "fills": {
+          "faceplate": "#E8E1D2",
+          "wheel": "#E8E1D2",
+          "display": "#2B2B28",
+          "pcb": "#1F2A1F"
+        },
+        "ink": {
+          "faceplate": "#2A2520",
+          "wheel": "#2A2520"
+        }
+      }
+    },
+    {
+      "id": "apex",
+      "title": "APEX, octagonal enclosure",
+      "description": "Octagonal cover with side bumpers, main PCB with daughter module, perimeter gasket, ribbed base and four screws. Redrawn from the CAD render; dimensions estimated.",
+      "parts": [
+        {
+          "id": "cover",
+          "name": "Cover"
+        },
+        {
+          "id": "pcb",
+          "name": "Main PCB"
+        },
+        {
+          "id": "gasket",
+          "name": "Gasket"
+        },
+        {
+          "id": "base",
+          "name": "Base"
+        }
+      ],
+      "parameters": [],
+      "colors": {
+        "fills": {
+          "cover": "#1C1F1D",
+          "base": "#1C1F1D",
+          "pcb": "#1F3A24"
+        },
+        "ink": {
+          "gasket": "#AFC77A"
+        }
+      },
+      "orderAssembled": [
+        "pcb",
+        "gasket",
+        "screws",
+        "base",
+        "cover"
+      ]
+    },
+    {
+      "id": "apex-square",
+      "title": "APEX production unit",
+      "description": "The unit I built at Tresca, drawn upside down as it goes together on the bench: orange top shell with the main board (Raspberry Pi CM4 carrier) screwed in, four side microphones each seated over a foam insert, and the black base holding a 3 × AA pack. Drawn from my photos; dimensions estimated.",
+      "parts": [
+        {
+          "id": "lid",
+          "name": "Lid"
+        }
+      ],
+      "parameters": [],
+      "colors": {
+        "fills": {
+          "shell": "#C9592C",
+          "foam": "#2F302D",
+          "mics": "#1F3A24",
+          "cables": "#E9E4DA",
+          "board": "#1F3A24",
+          "base": "#1C1F1D",
+          "battery": "#151716",
+          "bracket": "#3A3C3A"
+        },
+        "ink": {
+          "shell": "#2B160C",
+          "cables": "#2B2620"
+        }
+      },
+      "order": [
+        "shell",
+        "foam",
+        "mics",
+        "cables",
+        "board",
+        "screws",
+        "bracket",
+        "battery",
+        "base"
+      ],
+      "orderAssembled": [
+        "foam",
+        "mics",
+        "cables",
+        "board",
+        "screws",
+        "bracket",
+        "battery",
+        "shell",
+        "base"
+      ]
+    }
+  ]
+}
