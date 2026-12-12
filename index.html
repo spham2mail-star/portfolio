@@ -671,7 +671,7 @@ body{font-size:19px}
   font-family:var(--sans);font-size:clamp(14px,1.1vw,16px);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
 .otc-head > .favs.favs-top{margin-top:0!important}
 @media (max-width:760px){.otc-head{grid-template-areas:'title' 'is' 'hint' 'cols'!important}}
-@media (hover:none){.otc-head > .favs-hint{display:none}}
+.favs-hint .h-mob{display:none}
 
 /* each column's text sits in the middle track; animating the side tracks slides it left / right */
 @media (min-width:640px){
@@ -768,6 +768,39 @@ body{font-size:19px}
 @media (prefers-reduced-motion:reduce){.otc-head > .favs-hint{animation:none}}
 
 .favs-top .fh{font-weight:700}
+/* ── phones: simpler, calmer — content shows straight away, little motion ── */
+@media (max-width:760px){
+  .rv,.hero .rv{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+  .photo-band .ph img{animation:none!important}
+  [data-parallax]{transform:none!important}
+  .scroll-cue{display:none}
+  .proj .cut-in,.proj.in .cut-in{transform:none!important;transition:none!important}
+  .proj .cut-in .ol{display:none}
+  .proj-img img{transition:none!important}
+  .proj:hover .proj-img img{transform:none}
+  .otc-head > .favs-hint{animation:none!important;font-size:15px!important;margin-top:36px}
+  .favs-hint .h-desk{display:none}.favs-hint .h-mob{display:inline}
+  /* Off the clock: one column, each item a plain row that opens in place */
+  .favs.favs-top{grid-template-columns:1fr!important;row-gap:36px!important}
+  .favs-top .fcol,.favs-top .tech{align-items:stretch!important;text-align:left!important}
+  .favs-top .tabs,.favs-top .tech ul{gap:4px}
+  .favs-top .tab,.favs-top .tditem{padding:8px 0;border-bottom:1px solid var(--rule)}
+  .favs-top .tname,.favs-top .tdname{align-items:flex-start!important}
+  .favs-top .fly,.favs-top .tfly{position:static!important;width:auto!important;max-height:0;overflow:hidden;opacity:0;transform:none!important;transition:none!important;border:0!important;padding:0!important;margin:0!important}
+  .favs-top .tab.on .fly,.favs-top .tditem.on .tfly{max-height:none;opacity:1;margin:12px 0 6px!important}
+  .favs-top .fly::before,.favs-top .tfly::before{display:none}
+  /* photos and frames: just the line drawings, no fades or cycling */
+  .climb-row.mini{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px;width:100%!important}
+  .climb-row.mini .cframe{grid-area:auto!important;opacity:1!important;animation:none!important}
+  .cimg .ph,.pl .ph{display:none!important}
+  .cimg .ln,.cimg .fbd,.pl .ln{opacity:1!important;animation:none!important}
+  .climb-row.mini .cframe figcaption{font-size:12px}
+  .views video{display:none}
+  .views .v-tall{grid-row:auto}
+  .td-fig .layer{transition-duration:.8s!important}
+  .rot-in{animation-duration:21s}
+}
+
 /* reveal */
 .rv{opacity:0;transform:translate3d(0,16px,0);transition:opacity .5s cubic-bezier(.2,.8,.2,1),transform .5s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0s) * .5)}
 .rv.in{opacity:1;transform:none}
@@ -1200,7 +1233,7 @@ body{font-size:19px}
         <span class="label rv" style="--d:.15s">Outside of engineering</span>
       </div>
       <div class="rv" style="--d:.2s"><h2 class="is-line">Steven Pham is <span class="rot" aria-live="off"><span class="rot-in"><span>Vietnamese</span><span>an engineer</span><span>a climber</span><span>a keyboard enthusiast</span><span>a writer</span><span>a guitarist</span><span>a filmmaker</span><span>Vietnamese</span></span></span><span class="sr-only">Vietnamese, an engineer, a climber, a keyboard enthusiast, a writer, a guitarist and a filmmaker.</span></h2></div>
-      <p class="favs-hint">(Hover over an item to expand)</p>
+      <p class="favs-hint"><span class="h-desk">(Hover over an item to expand)</span><span class="h-mob">(Tap an item to expand)</span></p>
       <div class="favs favs-top">
         <div class="fcol media rv" data-dir="r">
           <h3 class="fh">Media</h3>
