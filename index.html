@@ -574,8 +574,6 @@ body{font-size:19px}
 .h3-cap span{color:var(--ink-2)}
 .nr-fig{max-width:760px}
 .cut-in.cut-tall{width:38%}
-.gallery.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
-@media (max-width:900px){.gallery.g5{grid-template-columns:1fr 1fr}}
 .gallery video{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--bg-2);border:1px solid var(--accent)}
 /* QuickJot: the real app, recorded, in a phone frame */
 .phone{position:relative;aspect-ratio:600/1298;border-radius:30px;overflow:hidden;border:6px solid #0b1510;background:#3d4f75;box-shadow:0 0 0 1px var(--rule),0 28px 60px rgba(0,0,0,.45);transition:box-shadow .6s}
@@ -1075,12 +1073,11 @@ body{font-size:19px}
 
     <section class="block proj-gal">
       <div class="sec-head rv"><h2>In the <em>studio</em></h2><span class="label">Bench to finished</span></div>
-      <div class="gallery g5">
+      <div class="gallery">
         <figure class="rv"><img src="img/hifi/early-iteration.webp" alt="An early iteration on the bench: the screen showing a plain blue track list, a microSD module and a boost converter wired to a perfboard with loose red and black jumpers" loading="lazy"><figcaption><span class="label">Fig. 2</span><span>Early iteration: loose modules, hand-wired perfboard, first UI.</span></figcaption></figure>
-        <figure class="rv" style="--d:0.04s"><img src="img/hifi/main-board.webp" alt="The main board: an ESP32 dev board and a PCM5102A DAC with its 3.5 mm jack, soldered onto perfboard with filter capacitors" loading="lazy"><figcaption><span class="label">Fig. 3</span><span>Main board: ESP32 and the PCM5102A DAC on perfboard.</span></figcaption></figure>
-        <figure class="rv" style="--d:0.08s"><img src="img/hifi/in-the-case.webp" alt="The player half-assembled in its black printed case, the screen showing the library in the maroon theme, the front shell set to one side" loading="lazy"><figcaption><span class="label">Fig. 4</span><span>Going into the case, library on screen.</span></figcaption></figure>
-        <figure class="rv" style="--d:0.12s"><video class="g-vid" src="img/hifi/explode-loop.mp4" poster="img/hifi/explode-loop.jpg" muted loop playsinline preload="none" aria-label="Animation: the player comes apart layer by layer, then goes back together"></video><figcaption><span class="label">Fig. 5</span><span>Apart and back together.</span></figcaption></figure>
-        <figure class="rv" style="--d:0.16s"><img src="img/hifi/studio-ports.webp" alt="Studio render from above the top edge: USB-C slot, 3.5 mm jack and the slide-switch slot on the side" loading="lazy"><figcaption><span class="label">Fig. 6</span><span>USB-C on top, jack and switch on the side.</span></figcaption></figure>
+        <figure class="rv" style="--d:0.04s"><img src="img/hifi/in-the-case.webp" alt="The player half-assembled in its black printed case, the screen showing the library in the maroon theme, the front shell set to one side" loading="lazy"><figcaption><span class="label">Fig. 3</span><span>Going into the case, library on screen.</span></figcaption></figure>
+        <figure class="rv" style="--d:0.08s"><video class="g-vid" src="img/hifi/explode-loop.mp4" poster="img/hifi/explode-loop.jpg" muted loop playsinline preload="none" aria-label="Animation: the player comes apart layer by layer, then goes back together"></video><figcaption><span class="label">Fig. 4</span><span>Apart and back together.</span></figcaption></figure>
+        <figure class="rv" style="--d:0.12s"><video class="g-vid" src="img/hifi/ui.mp4" poster="img/hifi/ui-poster.jpg" muted loop playsinline preload="none" aria-label="Screen recording of the interface: splash, library, now playing and volume"></video><figcaption><span class="label">Fig. 5</span><span>The interface, recorded on the device.</span></figcaption></figure>
       </div>
     </section>
 
@@ -1102,7 +1099,7 @@ body{font-size:19px}
           <path class="s-sig" d="M720 110 H780"/>
           <path class="s-wire" d="M560 255 H500 V180 H460" stroke-dasharray="2 4"/><text class="s-ts" x="476" y="244">5 V</text>
         </svg>
-        <div class="cap"><span class="label">Fig. 7</span><span>Dashed gold lines carry digital audio. Everything after the DAC is analog.</span></div>
+        <div class="cap"><span class="label">Fig. 6</span><span>Dashed gold lines carry digital audio. Everything after the DAC is analog.</span></div>
       </div>
     </section>
 
@@ -1111,7 +1108,7 @@ body{font-size:19px}
     <section class="block">
       <div class="sec-head rv"><h2>Next <em>revision</em></h2><span class="label">Concept</span></div>
       <figure class="rv nr-fig"><div class="td-fig" tabindex="0" data-teardown-static="hifi-next" role="img" aria-label="Next revision concept, exploded: rear shell, LiPo, custom PCB, ANO click-wheel encoder, 2.0 inch IPS screen, faceplate and click wheel. Hover to take it apart."></div>
-        <figcaption><span class="label">Fig. 8</span><span>One custom PCB, a chassis half as thick, and an ANO click wheel. Datasheet part sizes; concept layout.</span></figcaption></figure>
+        <figcaption><span class="label">Fig. 7</span><span>One custom PCB, a chassis half as thick, and an ANO click wheel. Datasheet part sizes; concept layout.</span></figcaption></figure>
     </section>
 
     <div class="next">
