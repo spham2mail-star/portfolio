@@ -172,6 +172,8 @@ footer .label{color:inherit}
 .p-top{padding-top:clamp(110px,14vw,170px)}
 .back{font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;background:none;border:0;color:var(--ink-2);padding:0;display:inline-flex;gap:10px;align-items:center}
 .back:hover{color:var(--ink)}
+/* keep the back link clickable above big titles that overlap it */
+.back{position:relative;z-index:5}
 .p-head{display:flex;flex-direction:column;gap:22px;margin-top:clamp(30px,5vw,56px);max-width:900px}
 .p-head h1{font-size:clamp(3rem,8vw,7rem);line-height:.95}
 .p-head .lede{font:400 clamp(1.25rem,2vw,1.6rem)/1.35 var(--serif);color:var(--ink-2);max-width:40ch}
