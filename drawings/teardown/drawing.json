@@ -4,9 +4,11 @@
     "models/keyboard.js",
     "models/iem.js",
     "models/mouse.js",
-    "models/hifi.js",
     "models/apex.js",
-    "models/apex-square.js"
+    "models/apex-square.js",
+    "models/hifi-built-mesh.js",
+    "models/hifi-built.js",
+    "models/hifi-next.js"
   ],
   "drawings": [
     {
@@ -161,54 +163,6 @@
       ]
     },
     {
-      "id": "hifi",
-      "title": "Portable hi-fi player",
-      "description": "My player: e-ink screen, ANO click wheel, ESP32, I²S DAC, microSD, 3.5 mm out, USB-C and a 1200 mAh cell. Layout is a concept, with dimensions estimated from the mockup.",
-      "parts": [
-        {
-          "id": "shell",
-          "name": "Rear shell"
-        },
-        {
-          "id": "battery",
-          "name": "1200 mAh battery"
-        },
-        {
-          "id": "pcb",
-          "name": "Main PCB"
-        },
-        {
-          "id": "encoder",
-          "name": "ANO wheel encoder"
-        },
-        {
-          "id": "display",
-          "name": "E-ink display"
-        },
-        {
-          "id": "faceplate",
-          "name": "Faceplate"
-        },
-        {
-          "id": "wheel",
-          "name": "Click wheel"
-        }
-      ],
-      "parameters": [],
-      "colors": {
-        "fills": {
-          "faceplate": "#E8E1D2",
-          "wheel": "#E8E1D2",
-          "display": "#2B2B28",
-          "pcb": "#1F2A1F"
-        },
-        "ink": {
-          "faceplate": "#2A2520",
-          "wheel": "#2A2520"
-        }
-      }
-    },
-    {
       "id": "apex",
       "title": "APEX, octagonal enclosure",
       "description": "Octagonal cover with side bumpers, main PCB with daughter module, perimeter gasket, ribbed base and four screws. Redrawn from the CAD render; dimensions estimated.",
@@ -297,6 +251,61 @@
         "battery",
         "shell",
         "base"
+      ]
+    },
+    {
+      "id": "hifi-built",
+      "title": "Mini hi-fi player, as built",
+      "description": "Case v3: 60 × 130 × 29 mm, two snap-fit black PLA shells. The shells and thumb cap are the real case CAD; boards use their measured outlines.",
+      "parts": [],
+      "parameters": [],
+      "order": [
+        "back",
+        "battery",
+        "mt3608",
+        "tp4056",
+        "sd",
+        "switch",
+        "jack",
+        "board",
+        "dac",
+        "perfboard",
+        "joystick",
+        "tft",
+        "front",
+        "cap"
+      ],
+      "orderAssembled": [
+        "battery",
+        "mt3608",
+        "tp4056",
+        "sd",
+        "switch",
+        "jack",
+        "board",
+        "dac",
+        "perfboard",
+        "joystick",
+        "tft",
+        "back",
+        "front",
+        "cap"
+      ]
+    },
+    {
+      "id": "hifi-next",
+      "title": "Next revision, concept",
+      "description": "Custom PCB, a chassis half as thick (60 × 116 × 15.5 mm) and an ANO click wheel. Datasheet part sizes; concept layout, not CAD.",
+      "parts": [],
+      "parameters": [],
+      "orderAssembled": [
+        "battery",
+        "pcb",
+        "encoder",
+        "display",
+        "shell",
+        "faceplate",
+        "wheel"
       ]
     }
   ]

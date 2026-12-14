@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}#s{width:1200px;height:1500px;position:relative}</style></head>
+<body><div id="s" data-hifi3d data-studio><div class="h3-stage" style="width:100%;height:100%;position:relative"></div></div>
+<script src="../../js/hifi3d.js"></script>
+<script>
+window.go = Hifi3D.mount(document.getElementById('s')).then(async h => { window.H = h; await h.ready(); return true; });
+window.shot = async ({az, el, d, ex = 0, t = 1, rx = 0, ry = 0, ty = 0, ground = null, w = 1200, hgt = 1500}) => {
+  const s = document.getElementById('s'); s.style.width = w + 'px'; s.style.height = hgt + 'px';
+  await new Promise(r => setTimeout(r, 60));
+  H.renderer.setSize(w, hgt, false); H.camera.aspect = w / hgt; H.camera.updateProjectionMatrix();
+  H.set(ex);
+  if (rx) H.rig.rotation.x = rx; H.rig.rotation.y = ry;
+  if (window._t !== t) { await H.still("frames/" + t + ".png"); window._t = t; }
+  H.pose({az, el, d});
+  H.camera.lookAt(0, ty, 0);
+  if (ground !== null) { H.ground.visible = true; H.ground.rotation.x = -Math.PI / 2; H.ground.position.y = ground; } else H.ground.visible = false;
+  H.render();
+  return H.renderer.domElement.toDataURL('image/png');
+};
+</script></body></html>
