@@ -137,7 +137,6 @@ section.block{padding-block:clamp(70px,10vw,130px) 0}
 .cut-in{position:relative;width:86%;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
 .cut-in img{width:100%;height:auto;object-fit:contain;filter:none!important;transform:none!important}
 .cut-in .ol{position:absolute;inset:0;filter:url(#apex-outline)!important;opacity:0;transition:opacity .7s ease}
-.proj:hover .cut-in{transform:rotate(-5deg) translateY(-6px)}
 .proj:hover .cut-in .ol{opacity:1}
 .p-fig.cut{background:none;display:grid;place-items:center}
 .p-fig.cut img{width:min(640px,90%);height:auto;max-height:none;object-fit:contain;filter:none}
@@ -254,7 +253,6 @@ figcaption .label{flex:none;color:var(--accent)}
 html{-webkit-tap-highlight-color:transparent}
 /* no hover on touch screens: the APEX outline traces in once the card scrolls into view */
 @media (hover:none){
-  .proj.in .cut-in{transform:rotate(-5deg) translateY(-4px);transition-delay:.5s}
   .proj.in .cut-in .ol{opacity:1;transition-delay:.9s}
 }
 @media (max-width:600px){
@@ -575,6 +573,14 @@ body{font-size:19px}
 .nr-fig{max-width:760px}
 .cut-in.cut-tall{width:38%}
 .gallery video{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--bg-2);border:1px solid var(--accent)}
+/* QuickJot: the real app, recorded, in a phone frame */
+.phone{position:relative;aspect-ratio:600/1298;border-radius:30px;overflow:hidden;border:6px solid #0b1510;background:#3d4f75;box-shadow:0 0 0 1px var(--rule),0 28px 60px rgba(0,0,0,.45);transition:box-shadow .6s}
+.phone video{display:block;width:100%;height:100%;object-fit:cover}
+.qj-cover{display:grid;place-items:center;padding:clamp(14px,2.2vw,28px);background:none}
+.qj-cover .phone{height:100%}
+.proj:hover .qj-cover .phone{box-shadow:0 0 0 1.5px var(--accent),0 28px 60px rgba(0,0,0,.45)}
+.qj-fig{display:grid;place-items:center}
+.qj-fig .phone{width:min(330px,78%)}
 /* layered exploded drawings: each part is its own composited layer */
 .td-fig .layers{position:relative;width:100%}
 .td-fig .layer{position:absolute;inset:0;width:100%;height:100%;overflow:visible;
@@ -971,17 +977,8 @@ body{font-size:19px}
           </div>
         </a>
         <a class="proj rv" href="#quickjot" data-go="quickjot" data-cursor="big">
-          <div class="proj-img">
-            <svg viewBox="0 0 400 300" aria-label="QuickJot pipeline sketch" role="img">
-              <g transform="translate(30 70)">
-                <rect class="s-box hot" x="-10" y="40" width="90" height="80"/><text class="s-tc" x="35" y="62" text-anchor="middle">IN</text><text class="s-tb" x="35" y="100" text-anchor="middle">Voice</text>
-                <path class="s-sig" d="M80 80 H112"/>
-                <rect class="s-box" x="112" y="40" width="124" height="80"/><text class="s-tc" x="174" y="62" text-anchor="middle">SPEECH</text><text class="s-tb" x="174" y="100" text-anchor="middle">On-Device</text>
-                <path class="s-sig" d="M236 80 H268"/>
-                <rect class="s-box" x="268" y="40" width="80" height="80"/><text class="s-tc" x="308" y="62" text-anchor="middle">AI</text><text class="s-tb" x="308" y="100" text-anchor="middle">Link</text>
-                <path class="s-wire" d="M308 120 V160 H35 V120" stroke-dasharray="2 4"/><text class="s-ts" x="171" y="178" text-anchor="middle">relates to past entries</text>
-              </g>
-            </svg>
+          <div class="proj-img qj-cover">
+            <div class="phone"><video class="g-vid" src="img/quickjot/demo.mp4" poster="img/quickjot/demo-poster.jpg" muted loop playsinline preload="metadata" aria-label="QuickJot demo: tapping through Home, Journal, Threads and Insights"></video></div>
           </div>
           <div class="proj-txt">
             <span class="num">03</span>
@@ -1210,22 +1207,9 @@ body{font-size:19px}
           </ul>
         </div>
       </div>
-      <figure class="proj-r rv"><div class="p-fig">
-        <svg viewBox="0 0 320 400" role="img" aria-label="Wireframe of the QuickJot phone interface with a record button and recent entries">
-        <rect class="s-box" x="70" y="20" width="180" height="360" rx="22"/>
-        <rect x="130" y="32" width="60" height="5" rx="2.5" style="fill:var(--rule)"/>
-        <text class="s-tc" x="90" y="70">TODAY</text>
-        <text class="s-tb" x="90" y="94">Journal</text>
-        <rect class="s-box" x="90" y="108" width="140" height="44" rx="4"/><text class="s-ts" x="100" y="126">Morning walk thoughts</text><text class="s-tc" x="100" y="142">LINKED · 3</text>
-        <rect class="s-box" x="90" y="160" width="140" height="44" rx="4"/><text class="s-ts" x="100" y="178">Studio session idea</text><text class="s-tc" x="100" y="194">LINKED · 1</text>
-        <rect class="s-box" x="90" y="212" width="140" height="44" rx="4"/><text class="s-ts" x="100" y="230">Weekly reflection</text><text class="s-tc" x="100" y="246">INSIGHT</text>
-        <circle cx="160" cy="306" r="26" class="s-box hot"/>
-        <circle cx="160" cy="306" r="8" class="s-dot"/>
-        <path class="s-wire" d="M90 342 H230"/><text class="s-tc" x="113" y="360" text-anchor="middle" style="font-size:7px">JOURNAL</text><text class="s-tc" x="160" y="360" text-anchor="middle" style="font-size:7px">THREADS</text><text class="s-tc" x="207" y="360" text-anchor="middle" style="font-size:7px">INSIGHTS</text>
-        <text class="s-ts" x="16" y="306">REC</text><path class="s-wire" d="M40 302 H130" stroke-dasharray="2 3"/>
-        <text class="s-ts" x="256" y="130">ENTRY</text><path class="s-wire" d="M252 126 H232" stroke-dasharray="2 3"/>
-      </svg>
-      </div><figcaption><span class="label">Fig. 1</span><span>Journal, Threads and Insights: record an entry and see what it links to.</span></figcaption></figure>
+      <figure class="proj-r rv"><div class="p-fig qj-fig">
+        <div class="phone"><video class="g-vid" src="img/quickjot/demo.mp4" poster="img/quickjot/demo-poster.jpg" muted loop playsinline preload="metadata" aria-label="QuickJot demo: tapping through Home, Journal, Threads and Insights"></video></div>
+      </div><figcaption><span class="label">Fig. 1</span><span>The web build with example entries: Home, Journal, Threads and Insights.</span></figcaption></figure>
     </div>
 
     <section class="block">
